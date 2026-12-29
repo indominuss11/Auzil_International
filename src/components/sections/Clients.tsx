@@ -1,7 +1,7 @@
 import { Heading } from "@astryxdesign/core/Heading";
 import { Text } from "@astryxdesign/core/Text";
 import { industries } from "@/data/industries";
-import { clientLogos } from "@/data/clientLogos";
+import { clientLogos, workedWith } from "@/data/clientLogos";
 import { PlaceholderImage } from "@/components/PlaceholderImage";
 import { Container } from "@/components/ui";
 import { Reveal } from "@/components/motion/Reveal";
@@ -15,12 +15,20 @@ export function Clients() {
     <section id="clients" className="scroll-mt-16 py-24 sm:py-32">
       <Container>
         <Reveal>
-          <Heading level={2} type="display-3">{logos.length ? "Brands and buyers we supply" : "Who we supply"}</Heading>
+          <Heading level={2} type="display-3">Brands we have worked with</Heading>
           <Text display="block" color="secondary" className="mt-3 max-w-[56ch]">
-            Brands, retailers and institutional buyers across personal care and pet care.
+            Personal care and pet care manufacturing for brands and companies across industries.
           </Text>
         </Reveal>
-        <ul className="mt-10 flex flex-wrap gap-3">
+        <ul className="mt-10 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+          {workedWith.map((b) => (
+            <li key={b} className="border-t border-ink-900/10 py-5 text-xl font-medium tracking-tight text-ink-900 sm:text-2xl">
+              {b}
+            </li>
+          ))}
+        </ul>
+        <Text display="block" color="secondary" className="mb-0 mt-14">Industries we serve</Text>
+        <ul className="mt-4 flex flex-wrap gap-3">
           {industries.map((i) => (
             <li key={i.slug} className="rounded-full border border-ink-900/15 px-5 py-2.5 text-sm text-ink-900 transition-colors hover:border-sage hover:bg-sage hover:text-white">
               {i.name}

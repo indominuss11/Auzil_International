@@ -51,3 +51,13 @@ export const clientLogos: ClientLogo[] = [
     permissionConfirmed: false,
   },
 ];
+
+/** Brands and companies Auzil has worked with, as supplied by the client. Shown as names until logos are approved. */
+export const workedWith = [
+  "Pentasoft",
+  "Vaadi Herbals",
+  "Zee TV",
+  "Dyna International",
+  "Ralson Remedies Pvt Ltd",
+  "Eveon Touch",
+];

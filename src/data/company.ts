@@ -43,9 +43,9 @@ export const company = {
       postalCode: "[POSTAL CODE - CONFIRM]",
       country: "India",
     },
-    phone: "[PHONE NUMBER - CONFIRM]",
+    phone: "+91 9868177219",
     whatsapp: "[WHATSAPP NUMBER - CONFIRM]",
-    email: "[CONTACT EMAIL - CONFIRM]",
+    email: "auzilcos@gmail.com",
     gstin: "[GSTIN - CONFIRM]",
   },
 

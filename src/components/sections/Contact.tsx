@@ -22,7 +22,11 @@ export function Contact() {
           </Text>
           <ul className="mt-8 space-y-1 text-ink-900">
             {details.map((d) => (
-              <li key={d}>{d}</li>
+              <li key={d}>
+                {d!.includes("@") ? <a className="hover:text-sage-700" href={`mailto:${d}`}>{d}</a>
+                  : d!.startsWith("+") ? <a className="hover:text-sage-700" href={`tel:${d!.replace(/\s/g, "")}`}>{d}</a>
+                  : d}
+              </li>
             ))}
           </ul>
         </Reveal>
