@@ -19,7 +19,7 @@ const csp = [
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
   "connect-src 'self' https://challenges.cloudflare.com",
-  "frame-src https://challenges.cloudflare.com",
+  "frame-src 'self' https://challenges.cloudflare.com",
   "frame-ancestors 'none'",
   "form-action 'self'",
   "base-uri 'self'",
@@ -64,9 +64,14 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      { source: "/((?!hairline/).*)", headers: securityHeaders },
+      // The Hairline figure is embedded in the home page, so only this path may be framed, and only by our own site.
       {
-        source: "/:path*",
-        headers: securityHeaders,
+        source: "/hairline/:path*",
+        headers: securityHeaders.map((h) =>
+          h.key === "X-Frame-Options" ? { ...h, value: "SAMEORIGIN" }
+          : h.key === "Content-Security-Policy" ? { ...h, value: csp.replace("frame-ancestors 'none'", "frame-ancestors 'self'") }
+          : h),
       },
     ];
   },

@@ -12,6 +12,14 @@ export function Products() {
         <Reveal>
           <Heading level={2} type="display-3">What we make</Heading>
         </Reveal>
+        <Reveal className="mt-10">
+          <iframe
+            src="/hairline/range.html?theme=light"
+            title="Interactive line drawing of a pump bottle, jar, tube and pet-care bottle. Hover one to lift it."
+            loading="lazy"
+            className="h-[520px] w-full rounded-2xl border border-ink-900/10 bg-white sm:h-[600px]"
+          />
+        </Reveal>
         <ul className="mt-10 divide-y divide-ink-900/10 border-y border-ink-900/10">
           {productCategories.map((c, i) => (
             <li key={c.slug}>
