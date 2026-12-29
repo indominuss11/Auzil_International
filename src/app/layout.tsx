@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Space_Grotesk, Plus_Jakarta_Sans } from "next/font/google";
+import { Geist } from "next/font/google";
 import "./layers.css";
 import "./globals.css";
 import { Providers } from "./providers";
@@ -9,17 +9,9 @@ import { Footer } from "@/components/layout/Footer";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { seoDefaults } from "@/data/seo";
 
-const display = Space_Grotesk({
+const geist = Geist({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const body = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
+  weight: ["400", "500", "600"],
   variable: "--font-body",
   display: "swap",
 });
@@ -58,7 +50,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en-IN" className={`${display.variable} ${body.variable}`}>
+    <html lang="en-IN" className={`${geist.variable} [--font-display:var(--font-body)]`}>
       <body className="flex min-h-screen flex-col font-sans">
         <Providers>
           <SkipLink />

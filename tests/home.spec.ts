@@ -1,13 +1,15 @@
 import { test, expect } from "@playwright/test";
 
-test("home page loads with expected heading", async ({ page }) => {
+test("one page: opening line, sections and contact form", async ({ page }) => {
   await page.goto("/");
-  await expect(
-    page.getByRole("heading", { level: 1, name: /Personal Care and Pet Care Manufacturing/i }),
-  ).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Personal care and pet care");
+  for (const id of ["experience", "products", "clients", "contact"]) {
+    await expect(page.locator(`#${id}`)).toBeAttached();
+  }
+  await expect(page.getByLabel(/Full name/)).toBeVisible();
 });
 
-test("home page has exactly one H1", async ({ page }) => {
-  await page.goto("/");
-  await expect(page.locator("h1")).toHaveCount(1);
+test("old routes redirect to the page", async ({ page }) => {
+  await page.goto("/request-a-quote");
+  await expect(page).toHaveURL(/\/#contact$/);
 });

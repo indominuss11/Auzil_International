@@ -93,7 +93,7 @@ export const auzilTheme = {
     "--_astryx-pre-tempo-duration-slow-max": "935ms",
     "--_astryx-motion-tempo": "1",
     "--font-family-body": "var(--font-body), system-ui, sans-serif",
-    "--font-family-heading": "var(--font-display), system-ui, sans-serif",
+    "--font-family-heading": "var(--font-body), system-ui, sans-serif",
     "--font-family-code": "ui-monospace, \"SF Mono\", Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
     "--color-syntax-keyword": "light-dark(#6b187c, #efa8ff)",
     "--color-syntax-string": "light-dark(#0b5615, #a4d6a3)",

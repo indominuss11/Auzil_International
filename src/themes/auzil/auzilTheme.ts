@@ -10,5 +10,5 @@ export const auzilTheme = defineTheme({
     body: {family: 'var(--font-body)', fallbacks: 'system-ui, sans-serif'},
   },
   radius: {base: 12, multiplier: 1},
-  tokens: {'--font-family-heading': 'var(--font-display), system-ui, sans-serif'},
+  tokens: {'--font-family-heading': 'var(--font-body), system-ui, sans-serif'},
 });

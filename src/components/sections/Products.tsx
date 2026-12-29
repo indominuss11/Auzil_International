@@ -1,0 +1,37 @@
+import { Heading } from "@astryxdesign/core/Heading";
+import { Text } from "@astryxdesign/core/Text";
+import { productCategories } from "@/data/products";
+import { services } from "@/data/services";
+import { Container } from "@/components/ui";
+import { Reveal } from "@/components/motion/Reveal";
+
+export function Products() {
+  return (
+    <section id="products" className="scroll-mt-16 bg-stone-100 py-24 sm:py-32">
+      <Container>
+        <Reveal>
+          <Heading level={2} type="display-3">What we make</Heading>
+        </Reveal>
+        <ul className="mt-10 divide-y divide-ink-900/10 border-y border-ink-900/10">
+          {productCategories.map((c, i) => (
+            <li key={c.slug}>
+              <Reveal delay={i * 0.05}>
+                <div className="group grid gap-2 py-8 transition-[padding,background-color] duration-300 hover:bg-white/60 sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] sm:gap-10 sm:hover:pl-4">
+                  <h3 className="text-2xl font-medium tracking-tight text-ink-900 transition-colors group-hover:text-sage-700 sm:text-3xl">
+                    {c.name}
+                  </h3>
+                  <p className="max-w-[56ch] leading-relaxed text-ink-400">{c.shortDescription}</p>
+                </div>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+        <Reveal className="mt-10">
+          <Text color="secondary" display="block" className="max-w-3xl">
+            Available as {services.slice(0, 6).map((s) => s.title.toLowerCase()).join(", ")}.
+          </Text>
+        </Reveal>
+      </Container>
+    </section>
+  );
+}

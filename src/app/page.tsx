@@ -1,14 +1,9 @@
 import type { Metadata } from "next";
-import { Hero } from "@/components/sections/Hero";
-import { TrustStrip } from "@/components/sections/TrustStrip";
-import { ClientLogosBar } from "@/components/sections/ClientLogosBar";
-import { ProductCategoriesSection } from "@/components/sections/ProductCategoriesSection";
-import { ManufacturingServicesSection } from "@/components/sections/ManufacturingServicesSection";
-import { WhyChoose } from "@/components/sections/WhyChoose";
-import { ManufacturingProcessSection } from "@/components/sections/ManufacturingProcessSection";
-import { GallerySection } from "@/components/sections/GallerySection";
-import { IndustriesServedSection } from "@/components/sections/IndustriesServedSection";
-import { FinalCTA } from "@/components/sections/FinalCTA";
+import { ScrollStory } from "@/components/motion/ScrollStory";
+import { Experience } from "@/components/sections/Experience";
+import { Products } from "@/components/sections/Products";
+import { Clients } from "@/components/sections/Clients";
+import { Contact } from "@/components/sections/Contact";
 import { OrganizationJsonLd, WebSiteJsonLd, WebPageJsonLd, LocalBusinessJsonLd } from "@/components/seo/JsonLd";
 import { seoDefaults } from "@/data/seo";
 
@@ -29,16 +24,11 @@ export default function HomePage() {
       <WebSiteJsonLd />
       <LocalBusinessJsonLd />
       <WebPageJsonLd title={title} description={description} path="/" />
-      <Hero />
-      <TrustStrip />
-      <ClientLogosBar />
-      <ProductCategoriesSection />
-      <ManufacturingServicesSection />
-      <WhyChoose />
-      <ManufacturingProcessSection />
-      <GallerySection />
-      <IndustriesServedSection />
-      <FinalCTA />
+      <ScrollStory />
+      <Experience />
+      <Products />
+      <Clients />
+      <Contact />
     </>
   );
 }

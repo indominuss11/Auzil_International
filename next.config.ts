@@ -52,12 +52,14 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
   },
   async redirects() {
-    // /services and /industries were merged into /manufacturing as
-    // in-page sections. Redirect so old links/bookmarks/search results
-    // still land on the right content instead of 404ing.
+    // The site is now one page. Old routes land on the closest section.
     return [
-      { source: "/services", destination: "/manufacturing#services", permanent: true },
-      { source: "/industries", destination: "/manufacturing#industries", permanent: true },
+      { source: "/contact", destination: "/#contact", permanent: true },
+      { source: "/request-a-quote", destination: "/#contact", permanent: true },
+      { source: "/products/:path*", destination: "/#products", permanent: true },
+      { source: "/products", destination: "/#products", permanent: true },
+      { source: "/about", destination: "/#experience", permanent: true },
+      { source: "/:path(manufacturing|services|industries|private-label-manufacturing|gallery|catalogues)", destination: "/", permanent: true },
     ];
   },
   async headers() {
