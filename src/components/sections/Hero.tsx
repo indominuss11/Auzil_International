@@ -1,26 +1,36 @@
+import { Heading } from "@astryxdesign/core/Heading";
+import { Text } from "@astryxdesign/core/Text";
+import { Button } from "@astryxdesign/core/Button";
+import { Grid } from "@astryxdesign/core/Grid";
+import { VStack } from "@astryxdesign/core/VStack";
+import { HStack } from "@astryxdesign/core/HStack";
 import { PlaceholderImage } from "@/components/PlaceholderImage";
-import { PrimaryButton, SecondaryButton } from "@/components/ui";
+import { Container } from "@/components/ui";
 import { HeroCopy, HeroImage, HeroLine } from "@/components/motion/HeroMotion";
 
 export function Hero() {
   return (
-    <section className="overflow-hidden bg-ivory">
-      <div className="mx-auto grid max-w-8xl items-center gap-10 px-4 pb-14 pt-10 sm:px-6 lg:min-h-[calc(100dvh-4rem)] lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:px-8 lg:pt-12">
+    <Container className="py-10 lg:py-16">
+      <Grid columns={{ minWidth: 420, max: 2 }} gap={8} align="center">
         <HeroCopy>
-          <HeroLine>
-            <h1 className="font-display text-4xl font-semibold leading-[1.05] tracking-tight text-ink-900 sm:text-5xl lg:text-6xl">
-              Manufacturing, Backed by Decades of Experience
-            </h1>
-          </HeroLine>
-          <HeroLine>
-            <p className="mt-6 max-w-md text-lg leading-relaxed text-ink-400">
-              Private label and contract manufacturing, from formulation and sampling to packaging.
-            </p>
-          </HeroLine>
-          <HeroLine className="mt-8 flex flex-wrap gap-3">
-            <PrimaryButton href="/request-a-quote">Request a Quote</PrimaryButton>
-            <SecondaryButton href="/manufacturing">See capabilities</SecondaryButton>
-          </HeroLine>
+          <VStack gap={5} align="start">
+            <HeroLine>
+              <Heading level={1} type="display-3" textWrap="balance">
+                Manufacturing, Backed by Decades of Experience
+              </Heading>
+            </HeroLine>
+            <HeroLine>
+              <Text type="large" display="block" color="secondary" className="max-w-md">
+                Private label and contract manufacturing, from formulation and sampling to packaging.
+              </Text>
+            </HeroLine>
+            <HeroLine>
+              <HStack gap={3} className="flex-wrap">
+                <Button variant="primary" size="lg" href="/request-a-quote" label="Request a Quote" />
+                <Button variant="secondary" size="lg" href="/manufacturing" label="See capabilities" />
+              </HStack>
+            </HeroLine>
+          </VStack>
         </HeroCopy>
         <HeroImage>
           <PlaceholderImage
@@ -29,11 +39,11 @@ export function Hero() {
             width={1600}
             height={1000}
             priority
-            sizes="(min-width: 1024px) 640px, 100vw"
-            className="w-full rounded-2xl border border-stone-200 object-cover"
+            sizes="(min-width: 1024px) 600px, 100vw"
+            className="w-full rounded-2xl object-cover"
           />
         </HeroImage>
-      </div>
-    </section>
+      </Grid>
+    </Container>
   );
 }

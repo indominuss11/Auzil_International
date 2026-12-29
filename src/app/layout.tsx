@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Space_Grotesk, Plus_Jakarta_Sans } from "next/font/google";
+import "./layers.css";
 import "./globals.css";
+import { Providers } from "./providers";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SkipLink } from "@/components/layout/SkipLink";
@@ -58,12 +60,14 @@ export default function RootLayout({
   return (
     <html lang="en-IN" className={`${display.variable} ${body.variable}`}>
       <body className="flex min-h-screen flex-col font-sans">
-        <SkipLink />
-        <Header />
-        <main id="main-content" className="flex-1">
-          {children}
-        </main>
-        <Footer />
+        <Providers>
+          <SkipLink />
+          <Header />
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
+          <Footer />
+        </Providers>
       </body>
     </html>
   );

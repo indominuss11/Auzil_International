@@ -1,4 +1,9 @@
+import { Grid } from "@astryxdesign/core/Grid";
+import { VStack } from "@astryxdesign/core/VStack";
+import { Text } from "@astryxdesign/core/Text";
+import { Divider } from "@astryxdesign/core/Divider";
 import { company } from "@/data/company";
+import { Container } from "@/components/ui";
 import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
 
 const points = [
@@ -10,15 +15,27 @@ const points = [
 
 export function TrustStrip() {
   return (
-    <section aria-label="Why buyers work with Auzil" className="border-y border-stone-200 bg-white">
-      <RevealGroup className="mx-auto grid max-w-8xl divide-stone-200 px-4 sm:px-6 md:grid-cols-2 md:divide-x lg:grid-cols-4 lg:px-8">
-        {points.map((point) => (
-          <RevealItem key={point.label} className="py-6 md:px-6 md:first:pl-0 md:last:pr-0">
-            <p className="font-display text-base font-semibold leading-snug text-ink-900">{point.label}</p>
-            <p className="mt-1 text-sm text-ink-400">{point.detail}</p>
-          </RevealItem>
-        ))}
-      </RevealGroup>
+    <section aria-label="Why buyers work with Auzil">
+      <Divider />
+      <Container className="py-8">
+        <RevealGroup>
+          <Grid columns={{ minWidth: 240, max: 4 }} gap={6}>
+            {points.map((point) => (
+              <RevealItem key={point.label}>
+                <VStack gap={1} align="start">
+                  <Text weight="semibold" display="block">
+                    {point.label}
+                  </Text>
+                  <Text color="secondary" size="sm" display="block">
+                    {point.detail}
+                  </Text>
+                </VStack>
+              </RevealItem>
+            ))}
+          </Grid>
+        </RevealGroup>
+      </Container>
+      <Divider />
     </section>
   );
 }

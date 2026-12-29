@@ -1,71 +1,76 @@
-import Link from "next/link";
 import Image from "next/image";
+import { Heading } from "@astryxdesign/core/Heading";
+import { Text } from "@astryxdesign/core/Text";
+import { Link } from "@astryxdesign/core/Link";
+import { Divider } from "@astryxdesign/core/Divider";
+import { VStack } from "@astryxdesign/core/VStack";
+import { HStack } from "@astryxdesign/core/HStack";
+import { Grid } from "@astryxdesign/core/Grid";
 import { footerNav } from "@/data/navigation";
 import { company } from "@/data/company";
+import { Container } from "@/components/ui";
 
 export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-stone-200 bg-ink-900 text-stone-200">
-      <div className="mx-auto max-w-8xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-5">
-          <div className="md:col-span-2">
-            <div className="flex items-center gap-2.5">
+    <footer className="bg-stone-100">
+      <Container className="py-14">
+        <Grid columns={{ minWidth: 200, max: 5 }} gap={8}>
+          <VStack gap={3} align="start" className="md:col-span-2">
+            <HStack gap={2} align="center">
               <Image
-                src="/images/brand/auzil-butterfly-mark-light.png"
+                src="/images/brand/auzil-butterfly-favicon.png"
                 alt=""
                 width={821}
                 height={607}
                 aria-hidden="true"
                 className="h-6 w-auto"
               />
-              <p className="font-display text-xl font-semibold text-ivory">
-                {company.legalName}
-              </p>
-            </div>
-            <p className="mt-3 max-w-sm text-sm leading-relaxed text-stone-300">
-              Personal care and pet care manufacturing from Delhi, India. Private
-              label, contract manufacturing and custom product development, led
-              by over 30 years of industry experience.
-            </p>
-            <address className="mt-4 space-y-1 text-sm not-italic text-stone-300">
-              <p>{company.contact.address.city}, {company.contact.address.country}</p>
-              <p>
-                <a
+              <Heading level={3}>{company.legalName}</Heading>
+            </HStack>
+            <Text display="block" color="secondary" className="max-w-sm">
+              Personal care and pet care manufacturing from Delhi, India. Private label, contract
+              manufacturing and custom product development, led by over 30 years of industry
+              experience.
+            </Text>
+            <address className="not-italic">
+              <VStack gap={1} align="start">
+                <Text size="sm" color="secondary">
+                  {company.contact.address.city}, {company.contact.address.country}
+                </Text>
+                <Link
                   href={`mailto:${company.contact.email.startsWith("[") ? "" : company.contact.email}`}
-                  className="rounded underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage"
+                  size="sm"
                 >
                   {company.contact.email}
-                </a>
-              </p>
-              <p>{company.contact.phone}</p>
+                </Link>
+                <Text size="sm" color="secondary">
+                  {company.contact.phone}
+                </Text>
+              </VStack>
             </address>
-          </div>
+          </VStack>
 
           <FooterColumn title="Company" links={footerNav.company} />
           <FooterColumn title="Products" links={footerNav.products} />
           <FooterColumn title="Services" links={footerNav.services} />
-        </div>
+        </Grid>
 
-        <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-stone-400 sm:flex-row sm:items-center sm:justify-between">
-          <p>
+        <Divider className="my-8" />
+        <HStack justify="between" align="center" gap={4} className="flex-wrap">
+          <Text size="sm" color="secondary">
             &copy; {year} {company.legalName}. All rights reserved.
-          </p>
-          <ul className="flex flex-wrap gap-4">
+          </Text>
+          <HStack gap={4} className="flex-wrap">
             {footerNav.legal.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className="rounded underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage"
-                >
-                  {link.label}
-                </Link>
-              </li>
+              <Link key={link.href} href={link.href} size="sm" color="secondary">
+                {link.label}
+              </Link>
             ))}
-          </ul>
-        </div>
-      </div>
+          </HStack>
+        </HStack>
+      </Container>
     </footer>
   );
 }
@@ -79,21 +84,14 @@ function FooterColumn({
 }) {
   return (
     <nav aria-label={title}>
-      <h2 className="font-display text-sm font-semibold text-ivory">
-        {title}
-      </h2>
-      <ul className="mt-4 space-y-2 text-sm">
+      <VStack gap={3} align="start">
+        <Heading level={4}>{title}</Heading>
         {links.map((link) => (
-          <li key={link.href}>
-            <Link
-              href={link.href}
-              className="rounded text-stone-300 underline-offset-2 hover:text-ivory hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage"
-            >
-              {link.label}
-            </Link>
-          </li>
+          <Link key={link.href} href={link.href} size="sm" color="secondary">
+            {link.label}
+          </Link>
         ))}
-      </ul>
+      </VStack>
     </nav>
   );
 }

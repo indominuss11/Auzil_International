@@ -1,6 +1,10 @@
 import * as Icons from "lucide-react";
 import Link from "next/link";
 import { services } from "@/data/services";
+import { Card } from "@astryxdesign/core/Card";
+import { Heading } from "@astryxdesign/core/Heading";
+import { Text } from "@astryxdesign/core/Text";
+import { Button } from "@astryxdesign/core/Button";
 import { Container, SectionHeading } from "@/components/ui";
 import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
 
@@ -9,19 +13,13 @@ type Service = (typeof services)[number];
 function ServiceCard({ service, featured = false }: { service: Service; featured?: boolean }) {
   const Icon = (Icons as unknown as Record<string, Icons.LucideIcon>)[service.icon] ?? Icons.Factory;
   return (
-    <div
-      className={`h-full rounded-2xl p-6 sm:p-8 ${
-        featured ? "bg-sage-700 text-white" : "border border-stone-200 bg-white"
-      }`}
-    >
-      <Icon aria-hidden="true" strokeWidth={1.75} className={`h-6 w-6 ${featured ? "text-white" : "text-sage-700"}`} />
-      <h3 className={`mt-5 font-display font-semibold tracking-tight ${featured ? "text-2xl" : "text-lg text-ink-900"}`}>
-        {service.title}
-      </h3>
-      <p className={`mt-2 text-sm leading-relaxed ${featured ? "text-white/85" : "text-ink-400"}`}>
+    <Card padding={5} className="h-full">
+      <Icon aria-hidden="true" strokeWidth={1.5} className="mb-4 h-5 w-5" />
+      <Heading level={featured ? 2 : 3} color={featured ? "accent" : "primary"}>{service.title}</Heading>
+      <Text display="block" color="secondary" className="mt-2">
         {service.description}
-      </p>
-    </div>
+      </Text>
+    </Card>
   );
 }
 
@@ -46,12 +44,7 @@ export function ManufacturingServicesSection() {
           ))}
         </RevealGroup>
         <div className="mt-8">
-          <Link
-            href="/manufacturing#services"
-            className="text-sm font-medium text-sage-700 underline underline-offset-4 hover:text-ink-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage"
-          >
-            View all services
-          </Link>
+          <Button variant="ghost" href="/manufacturing#services" label="View all services" />
         </div>
       </Container>
     </section>
