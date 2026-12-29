@@ -62,7 +62,7 @@ export function QuoteForm() {
       if (res.ok && data.success) {
         setStatus("success");
         setStatusMessage(
-          "Thank you — your enquiry has been received. Our team will respond shortly.",
+          "Thank you. Your enquiry has been received. Our team will respond shortly.",
         );
         form.reset();
       } else {
@@ -146,13 +146,13 @@ export function QuoteForm() {
           label="Target launch date"
           name="targetLaunchDate"
           type="text"
-          helpText="Optional — e.g. Q3 2026."
+          helpText="Optional, e.g. Q3 2026."
         />
       </div>
 
       <Field label="Additional message" name="message" as="textarea" />
 
-      {/* Honeypot field — hidden from sighted and keyboard users, but
+      {/* Honeypot field, hidden from sighted and keyboard users, but
           present in the DOM for bots that auto-fill every input. */}
       <div className="hidden" aria-hidden="true">
         <label htmlFor="website">Leave this field empty</label>

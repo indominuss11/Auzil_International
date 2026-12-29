@@ -18,11 +18,11 @@ export default function GlobalError({
   return (
     <section className="flex min-h-[60vh] items-center py-16">
       <Container className="max-w-xl text-center">
-        <h1 className="font-serif text-3xl font-semibold text-ink-900">
+        <h1 className="font-display text-3xl font-semibold text-ink-900">
           Something Went Wrong
         </h1>
         <p className="mt-4 text-base leading-relaxed text-stone-600">
-          We&apos;re sorry — an unexpected error occurred. Please try again, or
+          Sorry, an unexpected error occurred. Please try again, or
           contact us directly if the problem continues.
         </p>
         <button

@@ -1,25 +1,26 @@
 import { industries } from "@/data/industries";
 import { Container, SectionHeading } from "@/components/ui";
+import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
 
 export function IndustriesServedSection() {
   return (
-    <section className="py-16 sm:py-20">
+    <section className="py-20 sm:py-28">
       <Container>
         <SectionHeading
-          eyebrow="Who We Work With"
-          title="Industries Served"
-          description="Auzil International manufactures for a wide range of buyers across personal care and pet care."
+          title="Who we manufacture for"
+          description="Brands, retailers and institutional buyers across personal care and pet care."
         />
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <RevealGroup as="ul" className="mt-10 flex flex-wrap gap-3">
           {industries.map((industry) => (
-            <li
+            <RevealItem
+              as="li"
               key={industry.slug}
-              className="rounded-2xl border border-stone-200 bg-white p-4 text-sm shadow-sm"
+              className="rounded-full border border-stone-300 bg-white px-5 py-2.5 text-sm font-medium text-ink-900"
             >
-              <p className="font-medium text-ink-900">{industry.name}</p>
-            </li>
+              {industry.name}
+            </RevealItem>
           ))}
-        </ul>
+        </RevealGroup>
       </Container>
     </section>
   );

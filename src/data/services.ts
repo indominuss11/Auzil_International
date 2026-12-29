@@ -6,7 +6,7 @@ export const services: ServiceItem[] = [
     slug: "private-label-manufacturing",
     summary: "Ready-to-brand personal care and pet care products under your own name.",
     description:
-      "Choose from existing, tested formulations and apply your own branding, packaging and labelling — a faster route to market for new and growing brands.",
+      "Choose from existing, tested formulations and apply your own branding, packaging and labelling. A faster route to market for new and growing brands.",
     icon: "Tag",
   },
   {

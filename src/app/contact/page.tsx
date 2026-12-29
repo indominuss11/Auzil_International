@@ -6,7 +6,7 @@ import { Container, SectionHeading } from "@/components/ui";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { WebPageJsonLd, LocalBusinessJsonLd } from "@/components/seo/JsonLd";
 
-const title = "Contact Auzil International — Personal Care & Pet Care Manufacturing";
+const title = "Contact: Personal Care & Pet Care Manufacturing";
 const description =
   "Contact Auzil International's team in Delhi, India to discuss personal care, hygiene or pet care manufacturing requirements.";
 

@@ -1,37 +1,28 @@
-import type { ReactNode } from "react";
 import { PlaceholderImage } from "@/components/PlaceholderImage";
-import { PrimaryButton } from "@/components/ui";
+import { PrimaryButton, SecondaryButton } from "@/components/ui";
+import { HeroCopy, HeroImage, HeroLine } from "@/components/motion/HeroMotion";
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-stone-100">
-      <div className="mx-auto grid max-w-8xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-24">
-        <div>
-          <p className="text-sm font-semibold uppercase tracking-wide text-clay">
-            Manufacturing &amp; Trading — Delhi, India
-          </p>
-          <h1 className="mt-4 font-serif text-4xl font-semibold leading-tight text-ink-900 sm:text-5xl">
-            Manufacturing, Backed by Decades of
-            Experience
-          </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-stone-600">
-            Auzil International helps businesses develop and manufacture personal
-            care, hygiene and pet grooming products, from formulation and
-            sampling to packaging and production.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-4">
+    <section className="overflow-hidden bg-ivory">
+      <div className="mx-auto grid max-w-8xl items-center gap-10 px-4 pb-14 pt-10 sm:px-6 lg:min-h-[calc(100dvh-4rem)] lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:px-8 lg:pt-12">
+        <HeroCopy>
+          <HeroLine>
+            <h1 className="font-display text-4xl font-semibold leading-[1.05] tracking-tight text-ink-900 sm:text-5xl lg:text-6xl">
+              Manufacturing, Backed by Decades of Experience
+            </h1>
+          </HeroLine>
+          <HeroLine>
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-ink-400">
+              Private label and contract manufacturing, from formulation and sampling to packaging.
+            </p>
+          </HeroLine>
+          <HeroLine className="mt-8 flex flex-wrap gap-3">
             <PrimaryButton href="/request-a-quote">Request a Quote</PrimaryButton>
-            <SecondaryButtonLight href="/manufacturing">
-              Explore Our Capabilities
-            </SecondaryButtonLight>
-          </div>
-          <p className="mt-8 text-sm font-medium tracking-wide text-stone-600">
-            Private Label <span className="mx-2 text-clay">•</span> Contract
-            Manufacturing <span className="mx-2 text-clay">•</span> Custom
-            Product Development
-          </p>
-        </div>
-        <div className="relative">
+            <SecondaryButton href="/manufacturing">See capabilities</SecondaryButton>
+          </HeroLine>
+        </HeroCopy>
+        <HeroImage>
           <PlaceholderImage
             src="/images/hero-manufacturing.png"
             alt="Manufacturing floor at Auzil International, where personal care and pet care products are produced"
@@ -39,27 +30,10 @@ export function Hero() {
             height={1000}
             priority
             sizes="(min-width: 1024px) 640px, 100vw"
-            className="w-full rounded-2xl border border-stone-200 object-cover shadow-sm"
+            className="w-full rounded-2xl border border-stone-200 object-cover"
           />
-        </div>
+        </HeroImage>
       </div>
     </section>
-  );
-}
-
-function SecondaryButtonLight({
-  href,
-  children,
-}: {
-  href: string;
-  children: ReactNode;
-}) {
-  return (
-    <a
-      href={href}
-      className="inline-flex items-center justify-center rounded-full border border-ink-900/20 px-6 py-3 text-sm font-medium text-ink-900 transition-colors hover:bg-ink-900 hover:text-ivory focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay"
-    >
-      {children}
-    </a>
   );
 }

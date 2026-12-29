@@ -11,8 +11,8 @@ export default function NotFound() {
   return (
     <section className="flex min-h-[60vh] items-center py-16">
       <Container className="max-w-xl text-center">
-        <p className="text-sm font-semibold uppercase tracking-wide text-clay">404</p>
-        <h1 className="mt-2 font-serif text-4xl font-semibold text-ink-900">
+        <p className="text-sm font-medium text-sage-700">404</p>
+        <h1 className="mt-2 font-display text-4xl font-semibold text-ink-900">
           Page Not Found
         </h1>
         <p className="mt-4 text-base leading-relaxed text-stone-600">

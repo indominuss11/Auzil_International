@@ -5,7 +5,7 @@ import type { TimelineEntry } from "@/types";
  *
  * Entries with `confirmed: false` (or a null/placeholder year) must not be
  * rendered publicly. The About page timeline component filters these out
- * automatically — update this file with real dates as they are confirmed.
+ * automatically, update this file with real dates as they are confirmed.
  */
 export const timeline: TimelineEntry[] = [
   {

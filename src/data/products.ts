@@ -44,7 +44,7 @@ export const productCategories: ProductCategory[] = [
       {
         question: "Can I start with a small trial run before committing to a full batch?",
         answer:
-          "Sampling and approval take place before production, so you can review the formulation, fragrance and packaging before committing to a full manufacturing run. Confirmed minimum order quantities depend on the product and packaging format — our team will confirm this for your specific requirement.",
+          "Sampling and approval take place before production, so you can review the formulation, fragrance and packaging before committing to a full manufacturing run. Confirmed minimum order quantities depend on the product and packaging format, our team will confirm this for your specific requirement.",
       },
       {
         question: "Do you supply the packaging as well as the formulation?",
@@ -108,7 +108,7 @@ export const productCategories: ProductCategory[] = [
       {
         question: "Is the American spelling 'sanitizer' used interchangeably with 'sanitiser'?",
         answer:
-          "Yes — we manufacture the same category of hand sanitiser (hand sanitizer) products regardless of regional spelling, and can label packaging according to your target market's convention.",
+          "Yes, we manufacture the same category of hand sanitiser (hand sanitizer) products regardless of regional spelling, and can label packaging according to your target market's convention.",
       },
     ],
     relatedCategories: ["personal-care", "custom-manufacturing"],
@@ -165,7 +165,7 @@ export const productCategories: ProductCategory[] = [
       {
         question: "What pet care products can be manufactured beyond shampoo?",
         answer:
-          "Our pet care range covers conditioner, coat spray, pet perfume, paw cleanser and other grooming and cosmetic products — enquire if you need a product not listed here.",
+          "Our pet care range covers conditioner, coat spray, pet perfume, paw cleanser and other grooming and cosmetic products. Enquire if you need a product not listed here.",
       },
     ],
     relatedCategories: ["custom-manufacturing", "personal-care"],
@@ -180,7 +180,7 @@ export const productCategories: ProductCategory[] = [
     shortDescription:
       "A structured process for developing a personal care or pet care product that isn't currently in our catalogue.",
     heroDescription:
-      "If your product idea sits outside our existing personal care and pet care ranges, our team can discuss whether it is achievable and outline a development path — from initial brief through to sampling and production.",
+      "If your product idea sits outside our existing personal care and pet care ranges, our team can discuss whether it is achievable and outline a development path from initial brief through to sampling and production.",
     products: [
       "New personal care product concepts",
       "New pet care product concepts",

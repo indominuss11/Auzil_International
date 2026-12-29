@@ -4,7 +4,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Container } from "@/components/ui";
 import { WebPageJsonLd } from "@/components/seo/JsonLd";
 
-const title = "Terms of Use — Auzil International";
+const title = "Terms of Use";
 const description = "Terms governing the use of the Auzil International website.";
 
 export const metadata: Metadata = {
@@ -22,14 +22,14 @@ export default function TermsPage() {
 
       <section className="py-16 sm:py-20">
         <Container className="max-w-3xl">
-          <h1 className="font-serif text-4xl font-semibold text-ink-900">Terms of Use</h1>
+          <h1 className="font-display text-4xl font-semibold text-ink-900">Terms of Use</h1>
           <p className="mt-4 text-sm text-stone-500">
-            Last updated: [DATE — CONFIRM BEFORE LAUNCH]
+            Last updated: [DATE - CONFIRM BEFORE LAUNCH]
           </p>
 
           <div className="mt-8 space-y-6 text-sm leading-relaxed text-stone-700">
             <section>
-              <h2 className="font-serif text-xl font-semibold text-ink-900">
+              <h2 className="font-display text-xl font-semibold text-ink-900">
                 1. Use of This Website
               </h2>
               <p className="mt-2">
@@ -39,7 +39,7 @@ export default function TermsPage() {
               </p>
             </section>
             <section>
-              <h2 className="font-serif text-xl font-semibold text-ink-900">
+              <h2 className="font-display text-xl font-semibold text-ink-900">
                 2. No Binding Offer
               </h2>
               <p className="mt-2">
@@ -51,7 +51,7 @@ export default function TermsPage() {
               </p>
             </section>
             <section>
-              <h2 className="font-serif text-xl font-semibold text-ink-900">
+              <h2 className="font-display text-xl font-semibold text-ink-900">
                 3. Intellectual Property
               </h2>
               <p className="mt-2">
@@ -61,15 +61,15 @@ export default function TermsPage() {
               </p>
             </section>
             <section>
-              <h2 className="font-serif text-xl font-semibold text-ink-900">
+              <h2 className="font-display text-xl font-semibold text-ink-900">
                 4. Limitation of Liability
               </h2>
               <p className="mt-2">
-                [LIABILITY TERMS — CONFIRM WITH LEGAL COUNSEL BEFORE LAUNCH]
+                [LIABILITY TERMS - CONFIRM WITH LEGAL COUNSEL BEFORE LAUNCH]
               </p>
             </section>
             <section>
-              <h2 className="font-serif text-xl font-semibold text-ink-900">
+              <h2 className="font-display text-xl font-semibold text-ink-900">
                 5. Governing Law
               </h2>
               <p className="mt-2">

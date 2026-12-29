@@ -38,7 +38,7 @@ export function ContactForm() {
 
       if (res.ok && data.success) {
         setStatus("success");
-        setStatusMessage("Thank you — your message has been received.");
+        setStatusMessage("Thank you, your message has been received.");
         form.reset();
       } else {
         setStatus("error");

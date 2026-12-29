@@ -20,12 +20,12 @@ export function Footer() {
                 aria-hidden="true"
                 className="h-6 w-auto"
               />
-              <p className="font-serif text-xl font-semibold text-ivory">
+              <p className="font-display text-xl font-semibold text-ivory">
                 {company.legalName}
               </p>
             </div>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-stone-300">
-              Personal care and pet care manufacturing from Delhi, India — private
+              Personal care and pet care manufacturing from Delhi, India. Private
               label, contract manufacturing and custom product development, led
               by over 30 years of industry experience.
             </p>
@@ -34,7 +34,7 @@ export function Footer() {
               <p>
                 <a
                   href={`mailto:${company.contact.email.startsWith("[") ? "" : company.contact.email}`}
-                  className="rounded underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay-light"
+                  className="rounded underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage"
                 >
                   {company.contact.email}
                 </a>
@@ -57,7 +57,7 @@ export function Footer() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="rounded underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay-light"
+                  className="rounded underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage"
                 >
                   {link.label}
                 </Link>
@@ -79,7 +79,7 @@ function FooterColumn({
 }) {
   return (
     <nav aria-label={title}>
-      <h2 className="font-serif text-sm font-semibold uppercase tracking-wide text-ivory">
+      <h2 className="font-display text-sm font-semibold text-ivory">
         {title}
       </h2>
       <ul className="mt-4 space-y-2 text-sm">
@@ -87,7 +87,7 @@ function FooterColumn({
           <li key={link.href}>
             <Link
               href={link.href}
-              className="rounded text-stone-300 underline-offset-2 hover:text-ivory hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay-light"
+              className="rounded text-stone-300 underline-offset-2 hover:text-ivory hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage"
             >
               {link.label}
             </Link>

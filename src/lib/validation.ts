@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-// Allowlisted values — keep in sync with the <select> options rendered
+// Allowlisted values, keep in sync with the <select> options rendered
 // in the quote form component.
 export const PRODUCT_CATEGORIES = [
   "personal-care",

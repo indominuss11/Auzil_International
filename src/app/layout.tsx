@@ -1,25 +1,20 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Fraunces, Nunito_Sans } from "next/font/google";
+import { Space_Grotesk, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { seoDefaults } from "@/data/seo";
 
-// Fraunces: a soft, slightly rounded serif with warmth that suits the
-// boutique direction better than a strict classical serif. Kept at
-// optical size "text" for headings so it doesn't skew too display-heavy.
-const display = Fraunces({
+const display = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["500", "600"],
+  weight: ["500", "600", "700"],
   variable: "--font-display",
   display: "swap",
 });
 
-// Nunito Sans: rounded terminals read friendlier than Manrope's sharper
-// geometry, while staying highly legible for body copy and UI text.
-const body = Nunito_Sans({
+const body = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],

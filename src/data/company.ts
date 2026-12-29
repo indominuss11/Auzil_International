@@ -4,9 +4,9 @@
  * IMPORTANT: This is the single source of truth for factual claims about
  * Auzil International. Do not hardcode company facts (address, phone,
  * capacity, MOQ, export markets, certifications) anywhere else in the
- * codebase — import them from here instead.
+ * codebase, import them from here instead.
  *
- * Fields marked "[PLACEHOLDER — CONFIRM]" are not yet verified and must be
+ * Fields marked "[PLACEHOLDER - CONFIRM]" are not yet verified and must be
  * confirmed by the business before launch. They intentionally are NOT
  * rendered as facts anywhere in the public UI; components that consume
  * them should hide the section entirely when the value is a placeholder.
@@ -20,7 +20,7 @@ export const company = {
   country: "India",
   countryCode: "IN",
 
-  // Director details — confirmed by the business.
+  // Director details, confirmed by the business.
   director: {
     name: "Aman Arora",
     role: "Director",
@@ -33,33 +33,33 @@ export const company = {
     },
   },
 
-  // Contact details — PLACEHOLDERS. Replace before launch.
+  // Contact details, PLACEHOLDERS. Replace before launch.
   contact: {
     address: {
-      line1: "[ADDRESS LINE 1 — CONFIRM]",
-      line2: "[ADDRESS LINE 2 — CONFIRM]",
+      line1: "[ADDRESS LINE 1 - CONFIRM]",
+      line2: "[ADDRESS LINE 2 - CONFIRM]",
       city: "Delhi",
       state: "Delhi",
-      postalCode: "[POSTAL CODE — CONFIRM]",
+      postalCode: "[POSTAL CODE - CONFIRM]",
       country: "India",
     },
-    phone: "[PHONE NUMBER — CONFIRM]",
-    whatsapp: "[WHATSAPP NUMBER — CONFIRM]",
-    email: "[CONTACT EMAIL — CONFIRM]",
-    gstin: "[GSTIN — CONFIRM]",
+    phone: "[PHONE NUMBER - CONFIRM]",
+    whatsapp: "[WHATSAPP NUMBER - CONFIRM]",
+    email: "[CONTACT EMAIL - CONFIRM]",
+    gstin: "[GSTIN - CONFIRM]",
   },
 
   social: {
-    linkedin: "[LINKEDIN URL — CONFIRM]",
-    instagram: "[INSTAGRAM URL — CONFIRM]",
+    linkedin: "[LINKEDIN URL - CONFIRM]",
+    instagram: "[INSTAGRAM URL - CONFIRM]",
   },
 
   // Manufacturing facts that must not be presented publicly until verified.
   manufacturing: {
     establishedYearConfirmed: false,
     establishedYear: null as string | null, // do not display unless confirmed
-    productionCapacityStatement: "[PRODUCTION CAPACITY — CONFIRM]",
-    defaultMoqStatement: "[MINIMUM ORDER QUANTITY — CONFIRM]",
+    productionCapacityStatement: "[PRODUCTION CAPACITY - CONFIRM]",
+    defaultMoqStatement: "[MINIMUM ORDER QUANTITY - CONFIRM]",
     exportMarketsConfirmed: false,
     exportMarkets: [] as string[],
     certifications: [] as string[], // leave empty until certificates are verified

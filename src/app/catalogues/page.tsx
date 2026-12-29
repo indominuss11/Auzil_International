@@ -7,7 +7,7 @@ import { PlaceholderImage } from "@/components/PlaceholderImage";
 import { Container, SectionHeading } from "@/components/ui";
 import { WebPageJsonLd } from "@/components/seo/JsonLd";
 
-const title = "Product Catalogues — Personal Care & Pet Care Manufacturing";
+const title = "Product Catalogues: Personal Care & Pet Care Manufacturing";
 const description =
   "Download Auzil International's personal care and pet care product catalogues, or contact our team to discuss available formulations.";
 
@@ -48,10 +48,10 @@ export default function CataloguesPage() {
                     className="h-40 w-full object-cover"
                   />
                   <div className="flex flex-1 flex-col p-5">
-                    <span className="text-xs font-semibold uppercase tracking-wide text-clay">
+                    <span className="text-sm font-medium text-sage-700">
                       {catalogue.category}
                     </span>
-                    <h2 className="mt-1 font-serif text-lg font-semibold text-ink-900">
+                    <h2 className="mt-1 font-display text-lg font-semibold text-ink-900">
                       {catalogue.title}
                     </h2>
                     <p className="mt-2 flex-1 text-sm leading-relaxed text-stone-600">

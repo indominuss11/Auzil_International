@@ -4,7 +4,7 @@ import { Container, SectionHeading } from "@/components/ui";
 import { QuoteForm } from "@/components/forms/QuoteForm";
 import { WebPageJsonLd } from "@/components/seo/JsonLd";
 
-const title = "Request a Manufacturing Quote — Auzil International";
+const title = "Request a Manufacturing Quote";
 const description =
   "Request a quote for personal care, hygiene or pet care manufacturing. Share your product brief, target volumes and packaging requirement.";
 

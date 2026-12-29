@@ -4,7 +4,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Container } from "@/components/ui";
 import { WebPageJsonLd } from "@/components/seo/JsonLd";
 
-const title = "Privacy Policy — Auzil International";
+const title = "Privacy Policy";
 const description = "How Auzil International collects, uses and protects information submitted through this website.";
 
 export const metadata: Metadata = {
@@ -22,14 +22,14 @@ export default function PrivacyPolicyPage() {
 
       <section className="py-16 sm:py-20">
         <Container className="max-w-3xl">
-          <h1 className="font-serif text-4xl font-semibold text-ink-900">Privacy Policy</h1>
+          <h1 className="font-display text-4xl font-semibold text-ink-900">Privacy Policy</h1>
           <p className="mt-4 text-sm text-stone-500">
-            Last updated: [DATE — CONFIRM BEFORE LAUNCH]
+            Last updated: [DATE - CONFIRM BEFORE LAUNCH]
           </p>
 
           <div className="prose-content mt-8 space-y-6 text-sm leading-relaxed text-stone-700">
             <section>
-              <h2 className="font-serif text-xl font-semibold text-ink-900">
+              <h2 className="font-display text-xl font-semibold text-ink-900">
                 1. Information We Collect
               </h2>
               <p className="mt-2">
@@ -40,7 +40,7 @@ export default function PrivacyPolicyPage() {
               </p>
             </section>
             <section>
-              <h2 className="font-serif text-xl font-semibold text-ink-900">
+              <h2 className="font-display text-xl font-semibold text-ink-900">
                 2. How We Use Information
               </h2>
               <p className="mt-2">
@@ -51,7 +51,7 @@ export default function PrivacyPolicyPage() {
               </p>
             </section>
             <section>
-              <h2 className="font-serif text-xl font-semibold text-ink-900">
+              <h2 className="font-display text-xl font-semibold text-ink-900">
                 3. Form Security
               </h2>
               <p className="mt-2">
@@ -61,15 +61,15 @@ export default function PrivacyPolicyPage() {
               </p>
             </section>
             <section>
-              <h2 className="font-serif text-xl font-semibold text-ink-900">
+              <h2 className="font-display text-xl font-semibold text-ink-900">
                 4. Data Retention
               </h2>
               <p className="mt-2">
-                [DATA RETENTION POLICY — CONFIRM BEFORE LAUNCH]
+                [DATA RETENTION POLICY - CONFIRM BEFORE LAUNCH]
               </p>
             </section>
             <section>
-              <h2 className="font-serif text-xl font-semibold text-ink-900">
+              <h2 className="font-display text-xl font-semibold text-ink-900">
                 5. Contact Us
               </h2>
               <p className="mt-2">

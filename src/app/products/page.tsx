@@ -7,7 +7,7 @@ import { PlaceholderImage } from "@/components/PlaceholderImage";
 import { WebPageJsonLd } from "@/components/seo/JsonLd";
 import { productCategories } from "@/data/products";
 
-const title = "Products — Personal Care, Hygiene, Pet Care & Custom Manufacturing";
+const title = "Products: Personal Care, Hygiene, Pet Care & Custom Manufacturing";
 const description =
   "Browse Auzil International's manufacturing categories: personal care, hygiene and sanitisers, pet care, and custom manufacturing for new product ideas.";
 
@@ -47,7 +47,7 @@ export default function ProductsPage() {
                   className="h-56 w-full object-cover"
                 />
                 <div className="p-6">
-                  <h2 className="font-serif text-2xl font-semibold text-ink-900">
+                  <h2 className="font-display text-2xl font-semibold text-ink-900">
                     {category.name}
                   </h2>
                   <p className="mt-2 text-sm leading-relaxed text-stone-600">

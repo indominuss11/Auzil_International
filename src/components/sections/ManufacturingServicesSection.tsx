@@ -2,36 +2,52 @@ import * as Icons from "lucide-react";
 import Link from "next/link";
 import { services } from "@/data/services";
 import { Container, SectionHeading } from "@/components/ui";
+import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
+
+type Service = (typeof services)[number];
+
+function ServiceCard({ service, featured = false }: { service: Service; featured?: boolean }) {
+  const Icon = (Icons as unknown as Record<string, Icons.LucideIcon>)[service.icon] ?? Icons.Factory;
+  return (
+    <div
+      className={`h-full rounded-2xl p-6 sm:p-8 ${
+        featured ? "bg-sage-700 text-white" : "border border-stone-200 bg-white"
+      }`}
+    >
+      <Icon aria-hidden="true" strokeWidth={1.75} className={`h-6 w-6 ${featured ? "text-white" : "text-sage-700"}`} />
+      <h3 className={`mt-5 font-display font-semibold tracking-tight ${featured ? "text-2xl" : "text-lg text-ink-900"}`}>
+        {service.title}
+      </h3>
+      <p className={`mt-2 text-sm leading-relaxed ${featured ? "text-white/85" : "text-ink-400"}`}>
+        {service.description}
+      </p>
+    </div>
+  );
+}
 
 export function ManufacturingServicesSection() {
+  const [featured, ...rest] = services.slice(0, 6);
   return (
-    <section className="bg-stone-100 py-16 sm:py-20">
+    <section className="bg-stone-100 py-20 sm:py-28">
       <Container>
         <SectionHeading
-          eyebrow="How We Work With You"
-          title="Manufacturing Services"
-          description="From selecting an existing formulation to developing something entirely new, our services cover the full manufacturing journey."
+          title="Manufacturing services"
+          description="From choosing an existing formulation to developing a new one, we cover the full journey."
         />
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {services.slice(0, 6).map((service) => {
-            const Icon = (Icons as unknown as Record<string, Icons.LucideIcon>)[service.icon] ?? Icons.Factory;
-            return (
-              <div key={service.slug} className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
-                <Icon aria-hidden="true" className="h-6 w-6 text-sage" />
-                <h3 className="mt-4 font-serif text-lg font-semibold text-ink-900">
-                  {service.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-stone-600">
-                  {service.description}
-                </p>
-              </div>
-            );
-          })}
-        </div>
+        <RevealGroup className="mt-12 grid gap-5 lg:grid-cols-3">
+          <RevealItem className="lg:row-span-3">
+            <ServiceCard service={featured} featured />
+          </RevealItem>
+          {rest.map((service, i) => (
+            <RevealItem key={service.slug} className={i === rest.length - 1 ? "lg:col-span-2" : ""}>
+              <ServiceCard service={service} />
+            </RevealItem>
+          ))}
+        </RevealGroup>
         <div className="mt-8">
           <Link
             href="/manufacturing#services"
-            className="text-sm font-medium text-sage underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage"
+            className="text-sm font-medium text-sage-700 underline underline-offset-4 hover:text-ink-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage"
           >
             View all services
           </Link>

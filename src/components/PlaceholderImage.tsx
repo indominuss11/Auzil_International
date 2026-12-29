@@ -3,7 +3,7 @@ import Image from "next/image";
 /**
  * Wraps next/image for the local SVG placeholders used throughout the
  * site. `unoptimized` is set because these are flat, tiny placeholder
- * graphics that gain nothing from the image optimisation pipeline — swap
+ * graphics that gain nothing from the image optimisation pipeline, swap
  * this component's usage for a plain <Image> once real photography is
  * added, so genuine photographs still benefit from optimisation.
  */

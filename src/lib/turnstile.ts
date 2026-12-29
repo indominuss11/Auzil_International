@@ -1,5 +1,5 @@
 // Server-side verification of a Cloudflare Turnstile token. This must run
-// on the server — never trust the widget's client-side "success" state.
+// on the server, never trust the widget's client-side "success" state.
 
 interface TurnstileVerifyResponse {
   success: boolean;
@@ -20,7 +20,7 @@ export async function verifyTurnstileToken(
     // Development fallback so the form remains testable without live
     // Turnstile credentials configured locally.
     console.warn(
-      "[dev-fallback] TURNSTILE_SECRET_KEY not set — skipping live verification.",
+      "[dev-fallback] TURNSTILE_SECRET_KEY not set, skipping live verification.",
     );
     return { success: true, devFallback: true };
   }

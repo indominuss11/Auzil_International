@@ -10,9 +10,9 @@ import { company } from "@/data/company";
 import { services } from "@/data/services";
 import { industries } from "@/data/industries";
 
-const title = "Manufacturing, Services & Industries — Auzil International";
+const title = "Manufacturing, Services & Industries";
 const description =
-  "How Auzil International manufactures personal care and pet care products — capabilities, process, private label and contract manufacturing services, and the industries we serve.";
+  "How Auzil International manufactures personal care and pet care products, capabilities, process, private label and contract manufacturing services, and the industries we serve.";
 
 export const metadata: Metadata = {
   title,
@@ -80,15 +80,12 @@ export default function ManufacturingPage() {
 
       <section className="bg-stone-100 py-16 text-ink-900 sm:py-20">
         <Container className="max-w-3xl">
-          <p className="text-sm font-semibold uppercase tracking-wide text-clay">
-            What We Do
-          </p>
-          <h1 className="mt-2 font-serif text-4xl font-semibold sm:text-5xl">
+          <h1 className="mt-2 font-display text-4xl font-semibold sm:text-5xl">
             Manufacturing, Services &amp; Industries
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-stone-600">
             Auzil International manufactures personal care and pet care
-            products for brands, retailers and institutional buyers — covering
+            products for brands, retailers and institutional buyers, covering
             formulation, private-label and contract production, fragrance
             customisation, packaging and quality checks, along with the range
             of services and industries we support.
@@ -121,7 +118,7 @@ export default function ManufacturingPage() {
           <div className="mt-10 grid gap-6 sm:grid-cols-2">
             {capabilities.map((group) => (
               <div key={group.title} className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
-                <h3 className="font-serif text-lg font-semibold text-ink-900">
+                <h3 className="font-display text-lg font-semibold text-ink-900">
                   {group.title}
                 </h3>
                 <ul className="mt-4 space-y-2">
@@ -146,7 +143,7 @@ export default function ManufacturingPage() {
             <dl className="mt-8 grid gap-6 sm:grid-cols-2">
               {!company.manufacturing.productionCapacityStatement.startsWith("[") && (
                 <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
-                  <dt className="text-sm font-semibold uppercase tracking-wide text-stone-500">
+                  <dt className="text-sm font-semibold text-stone-500">
                     Production capacity
                   </dt>
                   <dd className="mt-2 text-sm text-stone-600">
@@ -156,7 +153,7 @@ export default function ManufacturingPage() {
               )}
               {!company.manufacturing.defaultMoqStatement.startsWith("[") && (
                 <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
-                  <dt className="text-sm font-semibold uppercase tracking-wide text-stone-500">
+                  <dt className="text-sm font-semibold text-stone-500">
                     Minimum order quantity
                   </dt>
                   <dd className="mt-2 text-sm text-stone-600">
@@ -184,11 +181,11 @@ export default function ManufacturingPage() {
           <SectionHeading eyebrow="Our Process" title="Requirement to Dispatch" />
           <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {processSteps.map((step, index) => (
-              <li key={step} className="border-l-2 border-clay pl-4">
-                <span className="text-xs font-semibold uppercase tracking-wide text-clay">
-                  Step {index + 1}
+              <li key={step} className="border-l-2 border-sage pl-4">
+                <span className="font-display text-sm font-semibold text-sage-700">
+                  {index + 1}
                 </span>
-                <p className="mt-1 font-serif text-lg font-semibold text-ink-900">{step}</p>
+                <p className="mt-1 font-display text-lg font-semibold text-ink-900">{step}</p>
               </li>
             ))}
           </ol>
@@ -247,7 +244,7 @@ export default function ManufacturingPage() {
                   className="flex flex-col rounded-2xl border border-stone-200 bg-white p-6 shadow-sm"
                 >
                   <Icon aria-hidden="true" className="h-6 w-6 text-sage" />
-                  <h3 className="mt-4 font-serif text-lg font-semibold text-ink-900">
+                  <h3 className="mt-4 font-display text-lg font-semibold text-ink-900">
                     {service.title}
                   </h3>
                   <p className="mt-2 flex-1 text-sm leading-relaxed text-stone-600">
@@ -292,7 +289,7 @@ export default function ManufacturingPage() {
                 key={industry.slug}
                 className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm"
               >
-                <h3 className="font-serif text-lg font-semibold text-ink-900">
+                <h3 className="font-display text-lg font-semibold text-ink-900">
                   {industry.name}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-stone-600">

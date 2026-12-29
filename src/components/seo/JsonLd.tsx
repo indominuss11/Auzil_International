@@ -3,7 +3,7 @@ import { absoluteUrl, seoDefaults } from "@/data/seo";
 
 /**
  * Structured data components render a single <script type="application/ld+json">
- * tag each. Content is generated server-side from verified data only —
+ * tag each. Content is generated server-side from verified data only -
  * do not add ratings, reviews, offers or certifications that are not
  * confirmed in src/data/company.ts.
  */

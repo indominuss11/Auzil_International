@@ -7,7 +7,7 @@ import { WebPageJsonLd } from "@/components/seo/JsonLd";
 
 const title = "Private Label Personal Care and Pet Care Manufacturing in India";
 const description =
-  "Private label manufacturing of personal care and pet care products from Delhi, India — select from existing formulations and launch under your own brand.";
+  "Private label manufacturing of personal care and pet care products from Delhi, India. Select from existing formulations and launch under your own brand.";
 
 export const metadata: Metadata = {
   title,
@@ -65,10 +65,7 @@ export default function PrivateLabelPage() {
       <section className="bg-stone-100 py-16 text-ink-900 sm:py-20">
         <Container className="grid gap-10 lg:grid-cols-2 lg:items-center">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-wide text-clay">
-              Private Label Manufacturing
-            </p>
-            <h1 className="mt-2 font-serif text-4xl font-semibold sm:text-5xl">
+            <h1 className="mt-2 font-display text-4xl font-semibold sm:text-5xl">
               Private Label Personal Care and Pet Care Manufacturing in India
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-stone-600">
@@ -94,7 +91,7 @@ export default function PrivateLabelPage() {
           <p className="mt-6 leading-relaxed text-stone-700">
             Developing a completely new formulation takes time. Private label
             manufacturing shortens this by starting from an existing, proven
-            formulation base — you focus on branding, packaging and market
+            formulation base. You focus on branding, packaging and market
             positioning, while the underlying product is already
             manufacturing-ready. This approach suits brands that want to move
             quickly without compromising on product quality, as well as
@@ -110,10 +107,10 @@ export default function PrivateLabelPage() {
           <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((step, index) => (
               <li key={step.title} className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-                <span className="text-xs font-semibold uppercase tracking-wide text-clay">
-                  Step {index + 1}
+                <span className="font-display text-sm font-semibold text-sage-700">
+                  {index + 1}
                 </span>
-                <p className="mt-2 font-serif text-lg font-semibold text-ink-900">
+                <p className="mt-2 font-display text-lg font-semibold text-ink-900">
                   {step.title}
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-stone-600">

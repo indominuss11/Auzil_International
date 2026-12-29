@@ -1,6 +1,6 @@
 // Minimal in-memory rate limiting abstraction for form submission routes.
 //
-// This is intentionally simple and process-local — it resets on deploy
+// This is intentionally simple and process-local, it resets on deploy
 // and does not share state across serverless instances. It is sufficient
 // as a basic abuse deterrent for a low-traffic B2B enquiry form, but if
 // you deploy to a multi-instance / serverless environment, replace this

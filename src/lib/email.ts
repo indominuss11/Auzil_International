@@ -2,7 +2,7 @@ import { Resend } from "resend";
 import { company } from "@/data/company";
 import type { QuoteFormValues, ContactFormValues } from "./validation";
 
-// All values are inserted as plain text / escaped HTML — never render
+// All values are inserted as plain text / escaped HTML, never render
 // user-provided HTML directly.
 function escapeHtml(value: string): string {
   return value
@@ -25,7 +25,7 @@ export async function sendQuoteEnquiryEmail(
   const to = process.env.CONTACT_TO_EMAIL;
 
   const html = `
-    <h2>New quote request — Auzil International</h2>
+    <h2>New quote request, Auzil International</h2>
     <table cellspacing="0" cellpadding="0">
       ${renderRow("Name", data.name)}
       ${renderRow("Company", data.company)}
@@ -38,7 +38,7 @@ export async function sendQuoteEnquiryEmail(
       ${renderRow("Manufacturing type", data.manufacturingType)}
       ${renderRow("Packaging requirement", data.packagingRequirement)}
       ${renderRow("Target launch date", data.targetLaunchDate || "Not specified")}
-      ${renderRow("Message", data.message || "—")}
+      ${renderRow("Message", data.message || "-")}
     </table>
   `.trim();
 
@@ -48,7 +48,7 @@ export async function sendQuoteEnquiryEmail(
       return { sent: false, devFallback: false };
     }
     console.warn(
-      "[dev-fallback] Resend credentials not configured — logging enquiry instead of sending email.",
+      "[dev-fallback] Resend credentials not configured, logging enquiry instead of sending email.",
     );
     console.info(`New quote enquiry (dev fallback) for ${company.legalName}:\n${html}`);
     return { sent: true, devFallback: true };
@@ -84,11 +84,11 @@ export async function sendContactEnquiryEmail(
   const to = process.env.CONTACT_TO_EMAIL;
 
   const html = `
-    <h2>New contact message — Auzil International</h2>
+    <h2>New contact message, Auzil International</h2>
     <table cellspacing="0" cellpadding="0">
       ${renderRow("Name", data.name)}
       ${renderRow("Email", data.email)}
-      ${renderRow("Company", data.company || "—")}
+      ${renderRow("Company", data.company || "-")}
       ${renderRow("Message", data.message)}
     </table>
   `.trim();
@@ -98,7 +98,7 @@ export async function sendContactEnquiryEmail(
       return { sent: false, devFallback: false };
     }
     console.warn(
-      "[dev-fallback] Resend credentials not configured — logging contact message instead of sending email.",
+      "[dev-fallback] Resend credentials not configured, logging contact message instead of sending email.",
     );
     console.info(`New contact message (dev fallback) for ${company.legalName}:\n${html}`);
     return { sent: true, devFallback: true };

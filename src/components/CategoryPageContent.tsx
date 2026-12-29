@@ -34,10 +34,7 @@ export function CategoryPageContent({ category }: { category: ProductCategory })
       <section className="bg-stone-100 py-14 text-ink-900 sm:py-20">
         <Container className="grid gap-10 lg:grid-cols-2 lg:items-center">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-wide text-clay">
-              Product Category
-            </p>
-            <h1 className="mt-2 font-serif text-4xl font-semibold sm:text-5xl">
+            <h1 className="mt-2 font-display text-4xl font-semibold sm:text-5xl">
               {category.name}
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-stone-600">
@@ -75,7 +72,7 @@ export function CategoryPageContent({ category }: { category: ProductCategory })
       <section className="bg-stone-100 py-14 sm:py-16">
         <Container className="grid gap-10 lg:grid-cols-2">
           <div>
-            <h2 className="font-serif text-2xl font-semibold text-ink-900">
+            <h2 className="font-display text-2xl font-semibold text-ink-900">
               Available Customisation
             </h2>
             <ul className="mt-4 space-y-2 text-sm text-stone-700">
@@ -88,7 +85,7 @@ export function CategoryPageContent({ category }: { category: ProductCategory })
             </ul>
           </div>
           <div>
-            <h2 className="font-serif text-2xl font-semibold text-ink-900">
+            <h2 className="font-display text-2xl font-semibold text-ink-900">
               Packaging Support
             </h2>
             <ul className="mt-4 space-y-2 text-sm text-stone-700">
@@ -105,7 +102,7 @@ export function CategoryPageContent({ category }: { category: ProductCategory })
 
       <section className="py-14 sm:py-16">
         <Container>
-          <h2 className="font-serif text-2xl font-semibold text-ink-900">
+          <h2 className="font-display text-2xl font-semibold text-ink-900">
             Who We Manufacture {category.name} Products For
           </h2>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -120,11 +117,11 @@ export function CategoryPageContent({ category }: { category: ProductCategory })
 
       <section className="bg-stone-100 py-14 text-ink-900 sm:py-16">
         <Container>
-          <h2 className="font-serif text-2xl font-semibold">Manufacturing Process</h2>
+          <h2 className="font-display text-2xl font-semibold">Manufacturing Process</h2>
           <ol className="mt-6 flex flex-wrap gap-4 text-sm">
             {processSteps.map((step, index) => (
               <li key={step} className="flex items-center gap-2">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full border border-clay-light text-xs text-clay">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full border border-sage/40 text-xs text-sage-700">
                   {index + 1}
                 </span>
                 {step}
@@ -141,7 +138,7 @@ export function CategoryPageContent({ category }: { category: ProductCategory })
 
       <section className="py-14 sm:py-16">
         <Container className="max-w-3xl">
-          <h2 className="font-serif text-2xl font-semibold text-ink-900">
+          <h2 className="font-display text-2xl font-semibold text-ink-900">
             Frequently Asked Questions
           </h2>
           <div className="mt-6 divide-y divide-stone-200">
@@ -160,7 +157,7 @@ export function CategoryPageContent({ category }: { category: ProductCategory })
       {related.length > 0 && (
         <section className="bg-stone-100 py-14 sm:py-16">
           <Container>
-            <h2 className="font-serif text-2xl font-semibold text-ink-900">
+            <h2 className="font-display text-2xl font-semibold text-ink-900">
               Related Categories
             </h2>
             <ul className="mt-6 flex flex-wrap gap-4">
@@ -181,7 +178,7 @@ export function CategoryPageContent({ category }: { category: ProductCategory })
 
       <section className="bg-sage py-14 text-center text-ivory sm:py-16">
         <Container>
-          <h2 className="font-serif text-3xl font-semibold">
+          <h2 className="font-display text-3xl font-semibold">
             Discuss Your {category.name} Requirement
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-sm text-stone-100">

@@ -4,9 +4,9 @@ import { PlaceholderImage } from "@/components/PlaceholderImage";
 import { Container, SectionHeading, QuoteCTASection } from "@/components/ui";
 import { WebPageJsonLd } from "@/components/seo/JsonLd";
 
-const title = "Gallery — Manufacturing & Product Photography";
+const title = "Gallery: Manufacturing & Product Photography";
 const description =
-  "A look inside Auzil International's manufacturing process — formulation, filling, packaging, quality checks and the finished personal care and pet care product range.";
+  "A look inside Auzil International's manufacturing process: formulation, filling, packaging, quality checks and the finished personal care and pet care product range.";
 
 export const metadata: Metadata = {
   title,
@@ -50,15 +50,12 @@ export default function GalleryPage() {
 
       <section className="bg-stone-100 py-16 text-ink-900 sm:py-20">
         <Container className="max-w-3xl">
-          <p className="text-sm font-semibold uppercase tracking-wide text-clay">
-            Inside Auzil
-          </p>
-          <h1 className="mt-2 font-serif text-4xl font-semibold sm:text-5xl">
+          <h1 className="mt-2 font-display text-4xl font-semibold sm:text-5xl">
             Gallery
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-stone-600">
             A look at the manufacturing stages behind every order, from
-            formulation through to dispatch — imagery to be replaced with
+            formulation through to dispatch. Imagery to be replaced with
             photography of the facility and finished product range.
           </p>
         </Container>
