@@ -27,6 +27,7 @@ function ServiceCard({ service, featured = false }: { service: Service; featured
 
 export function ManufacturingServicesSection() {
   const [featured, ...rest] = services.slice(0, 6);
+  if (!featured) return null;
   return (
     <section className="bg-stone-100 py-20 sm:py-28">
       <Container>
