@@ -44,6 +44,7 @@ export function OrganizationJsonLd() {
       availableLanguage: ["English", "Hindi"],
     },
     knowsAbout: [
+      "FMCG manufacturing",
       "Personal care manufacturing",
       "Hygiene and home care manufacturing",
       "Hand sanitiser",

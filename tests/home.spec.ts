@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 test("one page: opening line, sections and contact form", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Personal care and pet care");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("FMCG manufacturing, brands and supply");
   for (const id of ["experience", "products", "clients", "contact"]) {
     await expect(page.locator(`#${id}`)).toBeAttached();
   }

@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { company } from "@/data/company";
 
 export const runtime = "edge";
-export const alt = "Auzil International: Manufacturing, Brands & Supply";
+export const alt = "Auzil International: FMCG Manufacturing, Brands & Supply";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -26,7 +26,7 @@ export default function Image() {
           {`${company.city}, ${company.country}`}
         </div>
         <div style={{ fontSize: 64, fontWeight: 600, marginTop: 24, lineHeight: 1.15 }}>
-          Manufacturing, brands and supply
+          FMCG manufacturing, brands and supply
         </div>
         <div style={{ fontSize: 28, marginTop: 24, color: "#D3CCBB" }}>
           {`${company.legalName}: personal care, home care and pet products`}

@@ -9,9 +9,9 @@ export const seoDefaults = {
   siteName: company.legalName,
   titleTemplate: "%s | Auzil International",
   defaultTitle:
-    "Auzil International | Manufacturing, Brands & Supply, Delhi",
+    "Auzil International | FMCG Manufacturer in Delhi",
   defaultDescription:
-    "Auzil International runs manufacturing plants, in-house brands Oh My Dog and Evra Essence, and a supply business. Personal, hygiene, home and pet care, Delhi.",
+    "Delhi FMCG manufacturer with its own plants and brands, Oh My Dog and Evra Essence. Personal, hygiene, home and pet care, under our brands or yours.",
   siteUrl: company.siteUrl,
   defaultOgImage: "/opengraph-image",
   locale: "en_IN",

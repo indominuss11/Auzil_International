@@ -15,7 +15,7 @@
 export const company = {
   legalName: "Auzil International",
   shortName: "Auzil",
-  tagline: "Manufacturing, brands and supply, led by over 30 years of industry experience",
+  tagline: "FMCG manufacturing, brands and supply, led by over 30 years of industry experience",
   city: "Delhi",
   country: "India",
   countryCode: "IN",
