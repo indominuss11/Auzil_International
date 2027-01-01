@@ -66,5 +66,5 @@ export const company = {
   },
 
   siteUrl:
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.auzilinternational.example",
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.auzil.co.in",
 } as const;

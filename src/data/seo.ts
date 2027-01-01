@@ -9,9 +9,9 @@ export const seoDefaults = {
   siteName: company.legalName,
   titleTemplate: "%s | Auzil International",
   defaultTitle:
-    "Auzil International | Personal Care & Pet Care Manufacturing in Delhi, India",
+    "Auzil International | Personal Care & Pet Care Manufacturer, Delhi",
   defaultDescription:
-    "Auzil International manufactures personal care, hygiene and pet care products for brands, retailers, hospitality and institutional buyers, with private label and contract manufacturing services from Delhi, India.",
+    "Delhi manufacturer of personal care, hygiene and pet care products. Private label, white label and contract manufacturing for brands, hotels and retailers.",
   siteUrl: company.siteUrl,
   defaultOgImage: "/opengraph-image",
   locale: "en_IN",

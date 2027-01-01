@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Heading } from "@astryxdesign/core/Heading";
 import { Text } from "@astryxdesign/core/Text";
 import { productCategories } from "@/data/products";
@@ -18,9 +19,9 @@ export function Products() {
           {productCategories.map((c, i) => (
             <li key={c.slug}>
               <Reveal delay={i * 0.05}>
-                <div className="group py-8 transition-[padding,background-color] duration-300 hover:bg-white/60 sm:hover:pl-4">
+                <div className="group relative py-8 transition-[padding,background-color] duration-300 hover:bg-white/60 sm:hover:pl-4">
                   <h3 className="text-2xl font-medium tracking-tight text-ink-900 transition-colors group-hover:text-sage-700 sm:text-3xl">
-                    {c.name}
+                    <Link href={`/products/${c.slug}`} className="after:absolute after:inset-0">{c.name}</Link>
                   </h3>
                 </div>
               </Reveal>
@@ -29,7 +30,8 @@ export function Products() {
         </ul>
         <Reveal className="mt-10">
           <Text color="secondary" display="block" className="max-w-3xl">
-            Available as {services.slice(0, 6).map((s) => s.title.toLowerCase()).join(", ")}.
+            Available as {services.slice(0, 6).map((s) => s.title.toLowerCase()).join(", ")}.{" "}
+            <Link href="/private-label-manufacturing" className="text-sage-700 underline underline-offset-4">Private label manufacturing</Link>
           </Text>
         </Reveal>
         </div>

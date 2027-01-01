@@ -56,10 +56,9 @@ const nextConfig: NextConfig = {
     return [
       { source: "/contact", destination: "/#contact", permanent: true },
       { source: "/request-a-quote", destination: "/#contact", permanent: true },
-      { source: "/products/:path*", destination: "/#products", permanent: true },
       { source: "/products", destination: "/#products", permanent: true },
       { source: "/about", destination: "/#experience", permanent: true },
-      { source: "/:path(manufacturing|services|industries|private-label-manufacturing|gallery|catalogues)", destination: "/", permanent: true },
+      { source: "/:path(manufacturing|services|industries|gallery|catalogues)", destination: "/", permanent: true },
     ];
   },
   async headers() {

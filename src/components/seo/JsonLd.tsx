@@ -1,5 +1,6 @@
 import { company } from "@/data/company";
 import { absoluteUrl, seoDefaults } from "@/data/seo";
+import { inHouseBrands } from "@/data/clientLogos";
 
 /**
  * Structured data components render a single <script type="application/ld+json">
@@ -27,21 +28,44 @@ export function OrganizationJsonLd() {
   const data: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": `${seoDefaults.siteUrl}/#organization`,
     name: company.legalName,
+    alternateName: company.shortName,
     url: seoDefaults.siteUrl,
-    logo: absoluteUrl("/images/logo.svg"),
+    logo: absoluteUrl("/images/brand/auzil-butterfly-favicon.png"),
+    description: seoDefaults.defaultDescription,
+    email: company.contact.email,
+    telephone: company.contact.phone,
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "sales",
+      email: company.contact.email,
+      telephone: company.contact.phone,
+      availableLanguage: ["English", "Hindi"],
+    },
+    knowsAbout: [
+      "Personal care manufacturing",
+      "Pet care manufacturing",
+      "Private label manufacturing",
+      "Contract manufacturing",
+      "Hygiene products",
+    ],
+    brand: inHouseBrands.map((b) => ({
+      "@type": "Brand",
+      name: b.name,
+      ...(b.href ? { url: b.href } : {}),
+    })),
+    address: hasAddress
+      ? {
+          "@type": "PostalAddress",
+          streetAddress: company.contact.address.line1,
+          addressLocality: company.contact.address.city,
+          addressRegion: company.contact.address.state,
+          postalCode: company.contact.address.postalCode,
+          addressCountry: company.countryCode,
+        }
+      : { "@type": "PostalAddress", addressLocality: company.city, addressCountry: company.countryCode },
   };
-
-  if (hasAddress) {
-    data.address = {
-      "@type": "PostalAddress",
-      streetAddress: company.contact.address.line1,
-      addressLocality: company.contact.address.city,
-      addressRegion: company.contact.address.state,
-      postalCode: company.contact.address.postalCode,
-      addressCountry: company.countryCode,
-    };
-  }
 
   return <JsonLdScript data={data} />;
 }
@@ -128,6 +152,33 @@ export function BreadcrumbListJsonLd({
       position: index + 1,
       name: item.name,
       item: absoluteUrl(item.path),
+    })),
+  };
+
+  return <JsonLdScript data={data} />;
+}
+
+export function ServiceJsonLd({ name, description, path }: { name: string; description: string; path: string }) {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name,
+    description,
+    url: absoluteUrl(path),
+    provider: { "@id": `${seoDefaults.siteUrl}/#organization` },
+  };
+
+  return <JsonLdScript data={data} />;
+}
+
+export function FaqJsonLd({ faqs }: { faqs: { question: string; answer: string }[] }) {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
     })),
   };
 

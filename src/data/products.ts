@@ -207,7 +207,7 @@ export const productCategories: ProductCategory[] = [
       {
         question: "What happens if my product isn't listed on the site?",
         answer:
-          "Send us a brief through the quote form describing what you would like to develop. Our team will confirm whether it fits within our personal care or pet care manufacturing capability and outline next steps.",
+          "Send us a brief through the contact form describing what you would like to develop. Our team will confirm whether it fits within our personal care or pet care manufacturing capability and outline next steps.",
       },
       {
         question: "How long does custom development typically take?",
