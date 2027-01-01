@@ -21,7 +21,7 @@ export const mainNav: NavItem[] = [
       {
         label: "Pet Care",
         href: "/products/pet-care",
-        description: "Dog shampoo, pet conditioner, coat sprays and pet perfumes.",
+        description: "Pet shampoo, pet conditioner, coat sprays and pet perfumes.",
       },
       {
         label: "Custom Manufacturing",

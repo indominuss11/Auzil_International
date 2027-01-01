@@ -4,9 +4,13 @@ import { Button } from "@astryxdesign/core/Button";
 import { productCategories } from "@/data/products";
 import { HeaderNav } from "./HeaderNav";
 
+const asLink = (c: (typeof productCategories)[number]) => ({ href: `/products/${c.slug}`, label: c.name });
+
+// Hygiene & Home Care sits last in the dropdown, after the other categories and private label.
 export const navProducts = [
-  ...productCategories.map((c) => ({ href: `/products/${c.slug}`, label: c.name })),
+  ...productCategories.filter((c) => c.slug !== "hygiene-home-care").map(asLink),
   { href: "/private-label-manufacturing", label: "Private label manufacturing" },
+  ...productCategories.filter((c) => c.slug === "hygiene-home-care").map(asLink),
 ];
 
 export function Header() {

@@ -130,11 +130,11 @@ export const productCategories: ProductCategory[] = [
     slug: "pet-care",
     name: "Pet Care",
     shortDescription:
-      "Dog shampoo, pet conditioner, coat sprays, pet perfumes and paw-cleansing products.",
+      "Pet shampoo, pet conditioner, coat sprays, pet perfumes and paw-cleansing products.",
     heroDescription:
-      "Auzil International's pet care range covers grooming and cosmetic products for dogs and other pets, for brands serving pet owners, groomers and pet retailers.",
+      "Auzil International's pet care range covers grooming and cosmetic products for pets, for brands serving pet owners, groomers and pet retailers.",
     products: [
-      "Dog shampoo",
+      "Pet shampoo",
       "Conditioning shampoo",
       "Pet conditioner",
       "Coat spray",

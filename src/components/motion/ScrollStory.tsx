@@ -7,8 +7,8 @@ import { motion, useScroll, useTransform, useReducedMotion, type MotionValue } f
 const opener = "Manufacturer, brand owner and supplier in Delhi";
 const lines = [
   "Led by over 30 years of industry experience",
-  "Personal care, home care and pet products from our own plants",
-  "Made for our brands, or made for yours",
+  "Private label, contract and custom manufacturing",
+  "From formulation to dispatch",
 ];
 // Silent macro loop: soap stamped and cut, shampoo mixed, dye added, moulds filled, then the products.
 const video = { src: "/video/hero.mp4", poster: "/video/hero-poster.jpg" };

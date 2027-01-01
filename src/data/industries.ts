@@ -11,7 +11,7 @@ export const industries: IndustryItem[] = [
     name: "Pet Care Brands",
     slug: "pet-care-brands",
     description:
-      "Brands building a grooming or pet cosmetic range for dogs and other pets.",
+      "Brands building a pet grooming or cosmetic range.",
   },
   {
     name: "Hotels & Hospitality",
