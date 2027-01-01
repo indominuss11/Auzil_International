@@ -34,7 +34,7 @@ export default function TermsPage() {
               </h2>
               <p className="mt-2">
                 This website is provided by {company.legalName} to share
-                information about our personal care and pet care manufacturing
+                information about our manufacturing, brands and supply
                 services and to receive enquiries from prospective buyers.
               </p>
             </section>

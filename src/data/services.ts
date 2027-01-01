@@ -4,7 +4,7 @@ export const services: ServiceItem[] = [
   {
     title: "Private Label Manufacturing",
     slug: "private-label-manufacturing",
-    summary: "Ready-to-brand personal care and pet care products under your own name.",
+    summary: "Ready-to-brand personal care, hygiene, home care and pet care products under your own name.",
     description:
       "Choose from existing, tested formulations and apply your own branding, packaging and labelling. A faster route to market for new and growing brands.",
     icon: "Tag",
@@ -44,7 +44,7 @@ export const services: ServiceItem[] = [
   {
     title: "Fragrance Customisation",
     slug: "fragrance-customisation",
-    summary: "Fragrance selection and adjustment for personal care and pet care products.",
+    summary: "Fragrance selection and adjustment for personal care, home care and pet care products.",
     description:
       "Fragrance profiles can be selected from available options or adjusted to suit your brand's positioning and target market.",
     icon: "Sparkles",
@@ -70,7 +70,7 @@ export const services: ServiceItem[] = [
     slug: "export-enquiries",
     summary: "Manufacturing support for international buyers and distributors.",
     description:
-      "We work with international buyers on personal care and pet care manufacturing enquiries; specific export markets and documentation requirements are confirmed per enquiry.",
+      "We work with international buyers on manufacturing enquiries across personal care, hygiene, home care and pet care; specific export markets and documentation requirements are confirmed per enquiry.",
     icon: "Globe2",
   },
 ];

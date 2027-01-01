@@ -13,7 +13,7 @@ export function Footer() {
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[minmax(0,5fr)_minmax(0,4fr)_minmax(0,3fr)]">
           <div>
             <p className="text-lg font-medium text-ink-900">{company.legalName}</p>
-            <p className={`${col} mt-3 max-w-[36ch]`}>Personal care and pet care manufacturing, {company.city}, {company.country}.</p>
+            <p className={`${col} mt-3 max-w-[36ch]`}>Manufacturing plants, in-house brands and supply. {company.city}, {company.country}.</p>
             <ul className={`${col} mt-5 space-y-1`}>
               <li><a className={link} href={`mailto:${company.contact.email}`}>{company.contact.email}</a></li>
               <li><a className={link} href={`tel:${company.contact.phone.replace(/\s/g, "")}`}>{company.contact.phone}</a></li>

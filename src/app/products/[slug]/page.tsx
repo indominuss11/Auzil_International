@@ -10,14 +10,11 @@ export function generateStaticParams() {
   return productCategories.map((c) => ({ slug: c.slug }));
 }
 
-const heading = (name: string, slug: string) =>
-  slug === "custom-manufacturing" ? "Custom manufacturing in Delhi" : `${name} manufacturing in Delhi`;
-
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const c = getCategoryBySlug((await params).slug);
   if (!c) return {};
-  const title = `${c.name} Manufacturer in Delhi, India`;
-  const description = `${c.shortDescription} Private label and contract manufacturing from Delhi.`;
+  const title = c.metaTitle ?? `${c.name} Manufacturer in Delhi, India`;
+  const description = c.shortDescription;
   const path = `/products/${c.slug}`;
   return { title, description, alternates: { canonical: path }, openGraph: { title, description, url: path } };
 }
@@ -39,7 +36,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
   const c = getCategoryBySlug((await params).slug);
   if (!c) notFound();
   const path = `/products/${c.slug}`;
-  const h1 = heading(c.name, c.slug);
+  const h1 = c.h1 ?? `${c.name} manufacturing in Delhi`;
   const related = c.relatedCategories.map(getCategoryBySlug).filter((r) => r !== undefined);
 
   return (
@@ -53,13 +50,13 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
           <h1 className="max-w-[20ch] text-balance text-4xl font-medium leading-[1.05] tracking-tight text-ink-900 sm:text-6xl">{h1}</h1>
           <p className="mt-6 max-w-[64ch] text-lg leading-relaxed text-ink-900">{c.heroDescription}</p>
           <Link href="/#contact" className="mt-8 inline-block rounded-full bg-sage px-6 py-3 text-white transition-colors hover:bg-sage-700">
-            Tell us what you are making
+            Tell us what you need
           </Link>
           <div className="mt-16 grid gap-12 sm:grid-cols-2">
             <Block title="What we make" items={c.products} />
-            <Block title="Customisation" items={c.customisation} />
-            <Block title="Packaging" items={c.packaging} />
-            <Block title="Who we work with" items={c.buyerTypes} />
+            {c.customisation.length > 0 && <Block title="Customisation" items={c.customisation} />}
+            {c.packaging.length > 0 && <Block title="Packaging" items={c.packaging} />}
+            {c.buyerTypes.length > 0 && <Block title="Who we work with" items={c.buyerTypes} />}
           </div>
         </Container>
       </section>

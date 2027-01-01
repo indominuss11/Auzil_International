@@ -45,10 +45,14 @@ export function OrganizationJsonLd() {
     },
     knowsAbout: [
       "Personal care manufacturing",
+      "Hygiene and home care manufacturing",
+      "Hand sanitiser",
+      "Laundry detergent",
+      "Floor cleaner",
       "Pet care manufacturing",
+      "Pet collars, leashes and harnesses",
       "Private label manufacturing",
       "Contract manufacturing",
-      "Hygiene products",
     ],
     brand: inHouseBrands.map((b) => ({
       "@type": "Brand",

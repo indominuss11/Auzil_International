@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ScrollStory } from "@/components/motion/ScrollStory";
+import { WhatWeDo } from "@/components/sections/WhatWeDo";
 import { Experience } from "@/components/sections/Experience";
 import { Products } from "@/components/sections/Products";
 import { Clients } from "@/components/sections/Clients";
@@ -25,6 +26,7 @@ export default function HomePage() {
       <LocalBusinessJsonLd />
       <WebPageJsonLd title={title} description={description} path="/" />
       <ScrollStory />
+      <WhatWeDo />
       <Experience />
       <Products />
       <Clients />

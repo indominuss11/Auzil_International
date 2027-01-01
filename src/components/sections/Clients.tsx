@@ -18,7 +18,7 @@ export function Clients() {
         <Reveal>
           <Heading level={2} type="display-3">Brands we have worked with</Heading>
           <Text display="block" color="secondary" className="mt-3 max-w-[56ch]">
-            Personal care and pet care manufacturing for brands and companies across industries.
+            Some of the brands and companies we have worked with.
           </Text>
         </Reveal>
       </Container>

@@ -29,13 +29,13 @@ export const industries: IndustryItem[] = [
     name: "Retailers",
     slug: "retailers",
     description:
-      "Retailers developing private-label personal care and pet care ranges for their stores.",
+      "Retailers developing private-label personal care, hygiene and pet ranges for their stores.",
   },
   {
     name: "Distributors",
     slug: "distributors",
     description:
-      "Distributors sourcing manufacturing partners for personal care and pet care product lines.",
+      "Distributors sourcing manufacturing partners for personal care, home care and pet product lines.",
   },
   {
     name: "Exporters",
@@ -59,6 +59,6 @@ export const industries: IndustryItem[] = [
     name: "Established Consumer-Product Companies",
     slug: "established-companies",
     description:
-      "Established companies extending into personal care or pet care manufacturing.",
+      "Established companies extending into personal care, home care or pet products.",
   },
 ];

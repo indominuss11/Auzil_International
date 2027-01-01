@@ -9,9 +9,9 @@ export const seoDefaults = {
   siteName: company.legalName,
   titleTemplate: "%s | Auzil International",
   defaultTitle:
-    "Auzil International | Personal Care & Pet Care Manufacturer, Delhi",
+    "Auzil International | Personal, Home & Pet Care Manufacturer",
   defaultDescription:
-    "Delhi manufacturer of personal care, hygiene and pet care products. Private label, white label and contract manufacturing for brands, hotels and retailers.",
+    "Delhi manufacturer of personal care, hygiene, home care and pet products, with in-house brands Oh My Dog and Evra Essence. Private label and contract manufacturing.",
   siteUrl: company.siteUrl,
   defaultOgImage: "/opengraph-image",
   locale: "en_IN",

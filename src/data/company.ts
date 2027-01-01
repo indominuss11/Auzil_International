@@ -15,7 +15,7 @@
 export const company = {
   legalName: "Auzil International",
   shortName: "Auzil",
-  tagline: "Personal Care and Pet Care Manufacturing, Backed by Decades of Experience",
+  tagline: "Manufacturer, brand owner and supplier, led by over 30 years of industry experience",
   city: "Delhi",
   country: "India",
   countryCode: "IN",

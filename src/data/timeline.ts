@@ -29,7 +29,7 @@ export const timeline: TimelineEntry[] = [
     year: "Present",
     label: "Serving Indian and international buyers",
     description:
-      "Auzil International manufactures for personal care and pet care brands, hospitality buyers, salons, retailers and distributors, with growing interest from international enquiries.",
+      "Auzil International manufactures for personal care, home care and pet care brands, hospitality buyers, salons, retailers and distributors, with growing interest from international enquiries.",
     confirmed: true,
   },
 ];

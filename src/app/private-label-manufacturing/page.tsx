@@ -9,7 +9,7 @@ import { ServiceJsonLd, WebPageJsonLd } from "@/components/seo/JsonLd";
 const path = "/private-label-manufacturing";
 const title = "Private Label & Contract Manufacturer in Delhi, India";
 const description =
-  "Private label, white label and contract manufacturing of personal care, hygiene and pet care products from Delhi, with formula selection, fragrance and packaging support.";
+  "Private label, white label and contract manufacturing of personal care, hygiene, home care and pet care products from Delhi, with formula selection, fragrance and packaging support.";
 
 export const metadata: Metadata = {
   title,
@@ -30,10 +30,10 @@ export default function PrivateLabelPage() {
             Private label and contract manufacturing in Delhi
           </h1>
           <p className="mt-6 max-w-[64ch] text-lg leading-relaxed text-ink-900">
-            Auzil International manufactures personal care, hygiene and pet care products for brands, retailers, hotels, salons and institutional buyers, under your name or to your own formulation.
+            Our plants make personal care, hygiene, home care and pet care products for brands, retailers, hotels, salons and institutional buyers, under your name or to your own formulation.
           </p>
           <Link href="/#contact" className="mt-8 inline-block rounded-full bg-sage px-6 py-3 text-white transition-colors hover:bg-sage-700">
-            Tell us what you are making
+            Tell us what you need
           </Link>
           <dl className="mt-16 grid gap-x-12 gap-y-10 sm:grid-cols-2">
             {services.map((s) => (

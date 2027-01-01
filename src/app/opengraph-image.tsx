@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { company } from "@/data/company";
 
 export const runtime = "edge";
-export const alt = "Auzil International: Personal Care & Pet Care Manufacturing";
+export const alt = "Auzil International: Manufacturer, Brand Owner & Supplier";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -26,10 +26,10 @@ export default function Image() {
           {company.city}, {company.country}
         </div>
         <div style={{ fontSize: 64, fontWeight: 600, marginTop: 24, lineHeight: 1.15 }}>
-          Personal Care &amp; Pet Care Manufacturing
+          Manufacturer, brand owner and supplier
         </div>
         <div style={{ fontSize: 28, marginTop: 24, color: "#D3CCBB" }}>
-          {company.legalName}: Private Label &amp; Contract Manufacturing
+          {company.legalName}Personal care, home care and pet products
         </div>
       </div>
     ),

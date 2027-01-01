@@ -15,10 +15,10 @@ export function Contact() {
       <Container className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20">
         <Reveal>
           <Heading level={2} type="display-3" textWrap="balance">
-            Tell us what you are making
+            Tell us what you need
           </Heading>
           <Text display="block" color="secondary" className="mt-3 max-w-[44ch]">
-            Share your product brief and we will reply with the manufacturing approach and next steps.
+            A manufacturing brief, a private label enquiry or a supply requirement: send the details and we will reply with next steps.
           </Text>
           <ul className="mt-8 space-y-1 text-ink-900">
             {details.map((d) => (

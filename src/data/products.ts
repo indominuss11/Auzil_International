@@ -57,25 +57,29 @@ export const productCategories: ProductCategory[] = [
           "We can work from a reference sample or brief to develop a comparable formulation. Exact replication cannot be guaranteed, but our formulation team will aim to match texture, performance and fragrance profile as closely as practical.",
       },
     ],
-    relatedCategories: ["hygiene-sanitisers", "custom-manufacturing"],
+    relatedCategories: ["hygiene-home-care", "custom-manufacturing"],
     image: {
       src: "/images/product-range.svg",
       alt: "Range of personal care bottles and packaging on a production line",
     },
   },
   {
-    slug: "hygiene-sanitisers",
-    name: "Hygiene & Sanitisers",
+    slug: "hygiene-home-care",
+    name: "Hygiene & Home Care",
+    h1: "Hygiene and home care manufacturing in Delhi",
+    metaTitle: "Sanitiser, Laundry Detergent & Floor Cleaner Manufacturer in Delhi",
     shortDescription:
-      "Hand sanitisers, hand rubs, hygiene washes and institutional hygiene products.",
+      "Hand sanitisers, laundry detergent, floor cleaners, hygiene washes and similar hygiene and home care products.",
     heroDescription:
-      "We manufacture hand sanitiser (hand sanitizer), hand rubs and hygiene washes for retail brands as well as institutional buyers such as hotels, offices and facilities management companies, with formulations and pack sizes suited to each channel.",
+      "We manufacture hygiene and home care products, including hand sanitiser (hand sanitizer), laundry detergent and floor cleaners, for retail brands as well as institutional buyers such as hotels, offices and facilities management companies, with formulations and pack sizes suited to each channel.",
     products: [
       "Hand sanitiser",
       "Hand rub",
       "Hygiene hand wash",
+      "Laundry detergent",
+      "Floor cleaner",
       "Institutional hygiene products",
-      "Custom hygiene formulations",
+      "Custom hygiene and home care formulations",
     ],
     customisation: [
       "Gel, liquid and spray formats",
@@ -106,6 +110,11 @@ export const productCategories: ProductCategory[] = [
           "Both formats can be discussed. Institutional buyers often prefer larger refill containers, while retail brands typically need individual, labelled consumer packs.",
       },
       {
+        question: "Which home care products do you manufacture?",
+        answer:
+          "Laundry detergent and floor cleaners, alongside hand sanitisers and hygiene washes. If the product you need is not listed, send us your brief and we will tell you whether we can make it.",
+      },
+      {
         question: "Is the American spelling 'sanitizer' used interchangeably with 'sanitiser'?",
         answer:
           "Yes, we manufacture the same category of hand sanitiser (hand sanitizer) products regardless of regional spelling, and can label packaging according to your target market's convention.",
@@ -123,7 +132,7 @@ export const productCategories: ProductCategory[] = [
     shortDescription:
       "Dog shampoo, pet conditioner, coat sprays, pet perfumes and paw-cleansing products.",
     heroDescription:
-      "Auzil International's pet care range extends our personal care manufacturing knowledge into grooming and cosmetic products for dogs and other pets, for brands serving pet owners, groomers and pet retailers.",
+      "Auzil International's pet care range covers grooming and cosmetic products for dogs and other pets, for brands serving pet owners, groomers and pet retailers.",
     products: [
       "Dog shampoo",
       "Conditioning shampoo",
@@ -168,21 +177,50 @@ export const productCategories: ProductCategory[] = [
           "Our pet care range covers conditioner, coat spray, pet perfume, paw cleanser and other grooming and cosmetic products. Enquire if you need a product not listed here.",
       },
     ],
-    relatedCategories: ["custom-manufacturing", "personal-care"],
+    relatedCategories: ["pet-accessories", "custom-manufacturing", "personal-care"],
     image: {
       src: "/images/product-range.svg",
       alt: "Pet grooming shampoo and coat spray bottles",
     },
   },
   {
+    slug: "pet-accessories",
+    name: "Pet Accessories",
+    h1: "Pet collars, leashes and harnesses",
+    metaTitle: "Pet Collars, Leashes & Harnesses Manufacturer",
+    shortDescription:
+      "Collars, leashes and harnesses for pets, made at our dedicated pet accessories plant.",
+    heroDescription:
+      "Auzil International manufactures pet collars, leashes and harnesses at a separate plant set up for pet accessories.",
+    products: ["Pet collars", "Pet leashes", "Pet harnesses"],
+    customisation: [],
+    packaging: [],
+    buyerTypes: [],
+    faqs: [
+      {
+        question: "Where are pet collars, leashes and harnesses made?",
+        answer:
+          "At a separate Auzil plant set up for pet accessories. Tell us what you need through the contact form and we will reply with the details.",
+      },
+    ],
+    relatedCategories: ["pet-care", "custom-manufacturing"],
+    image: {
+      src: "/images/product-range.svg",
+      alt: "Pet collars, leashes and harnesses",
+    },
+  },
+  {
     slug: "custom-manufacturing",
     name: "Custom Manufacturing",
+    h1: "Custom product development in Delhi",
+    metaTitle: "Custom Product Development & Contract Manufacturing, Delhi",
     shortDescription:
-      "A structured process for developing a personal care or pet care product that isn't currently in our catalogue.",
+      "A structured process for developing a personal care, hygiene, home care or pet product that isn't currently in our catalogue.",
     heroDescription:
-      "If your product idea sits outside our existing personal care and pet care ranges, our team can discuss whether it is achievable and outline a development path from initial brief through to sampling and production.",
+      "If your product idea sits outside our existing ranges, our team can discuss whether it is achievable and outline a development path from initial brief through to sampling and production.",
     products: [
       "New personal care product concepts",
+      "New hygiene and home care product concepts",
       "New pet care product concepts",
       "Line extensions to an existing brand",
       "Reformulation of a current product",
@@ -207,7 +245,7 @@ export const productCategories: ProductCategory[] = [
       {
         question: "What happens if my product isn't listed on the site?",
         answer:
-          "Send us a brief through the contact form describing what you would like to develop. Our team will confirm whether it fits within our personal care or pet care manufacturing capability and outline next steps.",
+          "Send us a brief through the contact form describing what you would like to develop. Our team will confirm whether it fits within our manufacturing capability and outline next steps.",
       },
       {
         question: "How long does custom development typically take?",
@@ -220,7 +258,7 @@ export const productCategories: ProductCategory[] = [
           "Minimum order quantities depend on the formulation and packaging chosen. This is confirmed with you directly once the product direction is set.",
       },
     ],
-    relatedCategories: ["personal-care", "pet-care", "hygiene-sanitisers"],
+    relatedCategories: ["personal-care", "hygiene-home-care", "pet-care", "pet-accessories"],
     image: {
       src: "/images/quality-checks.svg",
       alt: "Sample products being reviewed during formulation development",

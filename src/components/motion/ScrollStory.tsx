@@ -4,11 +4,11 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform, useReducedMotion, type MotionValue } from "motion/react";
 
-const opener = "Personal care and pet care, made in Delhi";
+const opener = "Manufacturer, brand owner and supplier in Delhi";
 const lines = [
   "Led by over 30 years of industry experience",
-  "Private label, contract and custom manufacturing",
-  "From formulation to dispatch",
+  "Personal care, home care and pet products from our own plants",
+  "Made for our brands, or made for yours",
 ];
 // Silent macro loop: soap stamped and cut, shampoo mixed, dye added, moulds filled, then the products.
 const video = { src: "/video/hero.mp4", poster: "/video/hero-poster.jpg" };
@@ -86,7 +86,7 @@ function Pinned() {
           style={{ opacity: openerOpacity, y: openerY }}
           className="absolute inset-x-0 top-[18%] mx-auto max-w-4xl px-6 text-center"
         >
-          <h1 className="text-balance text-4xl font-medium leading-[1.05] tracking-tight text-ink-900 sm:text-6xl lg:text-7xl">
+          <h1 className="text-balance text-4xl font-medium leading-[1.05] tracking-tight text-ink-900 sm:text-6xl">
             {opener}
           </h1>
         </motion.div>

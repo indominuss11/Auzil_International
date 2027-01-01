@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Heading } from "@astryxdesign/core/Heading";
 import { Text } from "@astryxdesign/core/Text";
 import { productCategories } from "@/data/products";
-import { services } from "@/data/services";
 import { Container } from "@/components/ui";
 import { Reveal } from "@/components/motion/Reveal";
 
@@ -30,7 +29,7 @@ export function Products() {
         </ul>
         <Reveal className="mt-10">
           <Text color="secondary" display="block" className="max-w-3xl">
-            Available as {services.slice(0, 6).map((s) => s.title.toLowerCase()).join(", ")}.{" "}
+            Personal care, hygiene and home care ranges can be made under your own brand, or to your own formulation.{" "}
             <Link href="/private-label-manufacturing" className="text-sage-700 underline underline-offset-4">Private label manufacturing</Link>
           </Text>
         </Reveal>

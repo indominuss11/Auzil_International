@@ -1,12 +1,16 @@
 export type ProductCategorySlug =
   | "personal-care"
-  | "hygiene-sanitisers"
+  | "hygiene-home-care"
   | "pet-care"
+  | "pet-accessories"
   | "custom-manufacturing";
 
 export interface ProductCategory {
   slug: ProductCategorySlug;
   name: string;
+  /** Page headline and title when "<name> manufacturing in Delhi" does not read well. */
+  h1?: string;
+  metaTitle?: string;
   shortDescription: string;
   heroDescription: string;
   products: string[];
