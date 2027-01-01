@@ -29,10 +29,7 @@ export function Clients() {
         {inHouseBrands.length > 0 && (
           <div className="mb-20">
             <Reveal>
-              <Heading level={2} type="display-3">Our own brands</Heading>
-              <Text display="block" color="secondary" className="mt-3 max-w-[56ch]">
-                Our in-house brands, alongside the work we do for others.
-              </Text>
+              <Heading level={2} type="display-3">Our in-house brands</Heading>
             </Reveal>
             <ul className="mt-10 grid gap-5 sm:grid-cols-2">
               {inHouseBrands.map((b, i) => (
