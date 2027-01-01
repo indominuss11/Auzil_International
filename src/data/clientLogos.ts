@@ -62,5 +62,12 @@ export const workedWith = [
   "Eveon Touch",
 ];
 
-/** Auzil's own brands. Add names here and a second belt appears on the page. Left empty until supplied. */
-export const inHouseBrands: string[] = [];
+/**
+ * Auzil's own brands, shown as cards under the belt. Names are as supplied; the category and line are
+ * kept to what is known (Auzil's own brand, in personal care or pet care). Replace `blurb` with the
+ * brands' own wording, and confirm the category for Evra Essence.
+ */
+export const inHouseBrands: { name: string; category: string; blurb: string }[] = [
+  { name: "Oh My Dog", category: "Pet care", blurb: "Our in-house pet care brand, made for dogs." },
+  { name: "Evra Essence", category: "Personal care", blurb: "Our in-house personal care brand." },
+];

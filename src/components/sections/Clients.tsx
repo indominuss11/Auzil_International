@@ -22,11 +22,39 @@ export function Clients() {
           </Text>
         </Reveal>
       </Container>
-      <div className="my-12 space-y-8">
+      <div className="my-12">
         <Belt names={workedWith} label="Brands and companies we have worked with" />
-        {inHouseBrands.length > 0 && <Belt names={inHouseBrands} label="Our in-house brands" reverse />}
       </div>
       <Container>
+        {inHouseBrands.length > 0 && (
+          <div className="mb-20">
+            <Reveal>
+              <Heading level={2} type="display-3">Our own brands</Heading>
+              <Text display="block" color="secondary" className="mt-3 max-w-[56ch]">
+                Our in-house brands, alongside the work we do for others.
+              </Text>
+            </Reveal>
+            <ul className="mt-10 grid gap-5 sm:grid-cols-2">
+              {inHouseBrands.map((b, i) => (
+                <li key={b.name}>
+                  <Reveal delay={i * 0.1} className="h-full">
+                    <article className="group/card h-full rounded-2xl border border-ink-900/10 bg-stone-100 p-7 transition-[background-color,border-color,transform] duration-300 ease-out hover:border-sage/40 hover:bg-white motion-safe:hover:-translate-y-1 motion-safe:active:translate-y-0 sm:p-9">
+                      <p className="flex items-center gap-2 text-sm text-ink-400">
+                        <span className="size-2 rounded-full bg-sage transition-transform duration-300 ease-out motion-safe:group-hover/card:scale-150" aria-hidden="true" />
+                        {b.category}
+                      </p>
+                      <Heading level={3} className="mt-6 text-3xl font-medium tracking-tight transition-colors duration-200 group-hover/card:text-sage-700 sm:text-4xl">
+                        {b.name}
+                      </Heading>
+                      <span className="mt-5 block h-0.5 w-24 origin-left bg-sage transition-transform duration-500 ease-out motion-safe:scale-x-[0.3] motion-safe:group-hover/card:scale-x-100" aria-hidden="true" />
+                      <Text display="block" color="secondary" className="mt-5 max-w-[40ch]">{b.blurb}</Text>
+                    </article>
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         <Text display="block" color="secondary" className="mb-0">Industries we serve</Text>
         <ul className="mt-4 flex flex-wrap gap-3">
           {industries.map((i) => (
