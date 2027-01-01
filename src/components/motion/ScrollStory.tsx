@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform, useReducedMotion, type MotionValue } from "motion/react";
 
-const opener = "Manufacturing, brands and supply, from Delhi";
+const opener = "Manufacturing, brands and supply";
 const lines = [
   "Led by over 30 years of industry experience",
   "Private label, contract and custom manufacturing",
