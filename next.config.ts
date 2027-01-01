@@ -14,12 +14,12 @@ const csp = [
   // a CSP EvalError that silently breaks client component interactivity
   // (state, onClick, etc.) while plain <Link> navigation still works.
   // Production builds don't need eval, so it's excluded there.
-  `script-src 'self' 'unsafe-inline'${isProd ? "" : " 'unsafe-eval'"} https://challenges.cloudflare.com`,
+  `script-src 'self' 'unsafe-inline'${isProd ? "" : " 'unsafe-eval'"} https://challenges.cloudflare.com https://www.googletagmanager.com`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  "img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com",
   "font-src 'self' data:",
-  "connect-src 'self' https://challenges.cloudflare.com",
-  "frame-src 'self' https://challenges.cloudflare.com",
+  "connect-src 'self' https://challenges.cloudflare.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com",
+  "frame-src 'self' https://challenges.cloudflare.com https://www.googletagmanager.com",
   "frame-ancestors 'none'",
   "form-action 'self'",
   "base-uri 'self'",
