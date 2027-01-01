@@ -71,5 +71,5 @@ export const inHouseBrands: { name: string; category: string; blurb: string; hre
   { name: "Oh My Dog", category: "Pet care", blurb: "Our in-house pet care brand, for pets of every kind." },
   { name: "Evra Essence", category: "Personal care", blurb: "Our in-house personal care brand.", href: "https://evraessence.com" },
   // Category and line kept generic until the business says what Groommasters sells; add `href` when it has a site.
-  { name: "Groommasters", category: "In-house brand", blurb: "One of our in-house brands." },
+  { name: "GrooMaster", category: "In-house brand", blurb: "One of our in-house brands." },
 ];
