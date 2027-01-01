@@ -1,4 +1,5 @@
 import { Heading } from "@astryxdesign/core/Heading";
+import Image from "next/image";
 import { Text } from "@astryxdesign/core/Text";
 import { industries } from "@/data/industries";
 import { clientLogos, inHouseBrands, workedWith } from "@/data/clientLogos";
@@ -6,6 +7,10 @@ import { PlaceholderImage } from "@/components/PlaceholderImage";
 import { Container } from "@/components/ui";
 import { Reveal } from "@/components/motion/Reveal";
 import { Belt } from "@/components/motion/Belt";
+
+const logo = (b: (typeof inHouseBrands)[number]) => (
+  <Image src={b.logo.src} alt={b.name} width={b.logo.width} height={b.logo.height} className="h-auto max-h-28 w-auto max-w-[200px] object-contain object-left" />
+);
 
 export function Clients() {
   // Only logos with confirmed permission are shown. Add real ones in src/data/clientLogos.ts.
@@ -40,13 +45,13 @@ export function Clients() {
                         <span className="size-2 rounded-full bg-sage transition-transform duration-300 ease-out motion-safe:group-hover/card:scale-150" aria-hidden="true" />
                         {b.category}
                       </p>
-                      <Heading level={3} className="mt-6 text-3xl font-medium tracking-tight transition-colors duration-200 group-hover/card:text-sage-700 sm:text-4xl">
+                      <Heading level={3} className="mt-6 flex h-28 items-center">
                         {b.href ? (
                           <a href={b.href} target="_blank" rel="noopener noreferrer" className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-sage">
-                            {b.name}
+                            {logo(b)}
                           </a>
                         ) : (
-                          b.name
+                          logo(b)
                         )}
                       </Heading>
                       <span className="mt-5 block h-0.5 w-24 origin-left bg-sage transition-transform duration-500 ease-out motion-safe:scale-x-[0.3] motion-safe:group-hover/card:scale-x-100" aria-hidden="true" />
