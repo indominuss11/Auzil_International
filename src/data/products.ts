@@ -67,7 +67,7 @@ export const productCategories: ProductCategory[] = [
     slug: "hygiene-home-care",
     name: "Hygiene & Home Care",
     h1: "Hygiene and home care manufacturing in Delhi",
-    metaTitle: "Sanitiser, Laundry Detergent & Floor Cleaner Manufacturer in Delhi",
+    metaTitle: "Sanitiser & Detergent Manufacturer, Delhi",
     shortDescription:
       "Hand sanitisers, laundry detergent, floor cleaners, hygiene washes and similar hygiene and home care products.",
     heroDescription:
@@ -187,7 +187,7 @@ export const productCategories: ProductCategory[] = [
     slug: "pet-accessories",
     name: "Pet Accessories",
     h1: "Pet collars, leashes and harnesses",
-    metaTitle: "Pet Collars, Leashes & Harnesses Manufacturer",
+    metaTitle: "Pet Collar & Leash Manufacturer",
     shortDescription:
       "Collars, leashes and harnesses for pets, made at our dedicated pet accessories plant.",
     heroDescription:
@@ -213,7 +213,7 @@ export const productCategories: ProductCategory[] = [
     slug: "custom-manufacturing",
     name: "Custom Manufacturing",
     h1: "Custom product development in Delhi",
-    metaTitle: "Custom Product Development & Contract Manufacturing, Delhi",
+    metaTitle: "Custom & Contract Manufacturing, Delhi",
     shortDescription:
       "A structured process for developing a personal care, hygiene, home care or pet product that isn't currently in our catalogue.",
     heroDescription:

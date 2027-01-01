@@ -37,7 +37,11 @@ export const metadata: Metadata = {
     description: seoDefaults.defaultDescription,
   },
   icons: {
-    icon: "/images/brand/auzil-butterfly-favicon.png",
+    icon: [
+      { url: "/images/brand/auzil-butterfly-favicon.png", media: "(prefers-color-scheme: light)" },
+      { url: "/images/brand/auzil-butterfly-favicon-white.png", media: "(prefers-color-scheme: dark)" },
+    ],
+    // The touch icon keeps the dark mark: iOS fills transparency with black, which would hide a white one.
     apple: "/images/brand/auzil-butterfly-favicon.png",
   },
   robots: {

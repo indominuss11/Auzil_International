@@ -5,7 +5,7 @@ import { Container } from "@/components/ui";
 import { WebPageJsonLd } from "@/components/seo/JsonLd";
 
 const title = "Privacy Policy";
-const description = "How Auzil International collects, uses and protects information submitted through this website.";
+const description = "How Auzil International collects, uses and protects the information you submit through this website, and how to contact us about your data.";
 
 export const metadata: Metadata = {
   title,

@@ -5,7 +5,7 @@ import { Container } from "@/components/ui";
 import { WebPageJsonLd } from "@/components/seo/JsonLd";
 
 const title = "Terms of Use";
-const description = "Terms governing the use of the Auzil International website.";
+const description = "The terms that apply when you use the Auzil International website, including enquiries, product information and intellectual property.";
 
 export const metadata: Metadata = {
   title,

@@ -13,10 +13,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const c = getCategoryBySlug((await params).slug);
   if (!c) return {};
-  const title = c.metaTitle ?? `${c.name} Manufacturer in Delhi, India`;
-  const description = c.shortDescription;
+  const title = c.metaTitle ?? `${c.name} Manufacturer, Delhi`;
+  const description = `${c.shortDescription} Enquire with Auzil International.`;
   const path = `/products/${c.slug}`;
-  return { title, description, alternates: { canonical: path }, openGraph: { title, description, url: path } };
+  return { title, description, alternates: { canonical: path }, openGraph: { title, description, url: path, images: ["/opengraph-image"] } };
 }
 
 function Block({ title, items }: { title: string; items: string[] }) {

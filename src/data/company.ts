@@ -15,7 +15,7 @@
 export const company = {
   legalName: "Auzil International",
   shortName: "Auzil",
-  tagline: "Manufacturer, brand owner and supplier, led by over 30 years of industry experience",
+  tagline: "Manufacturing, brands and supply, led by over 30 years of industry experience",
   city: "Delhi",
   country: "India",
   countryCode: "IN",

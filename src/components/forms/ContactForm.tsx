@@ -47,6 +47,10 @@ export function ContactForm() {
     } catch {
       setStatus("error");
       setStatusMessage("Something went wrong. Please check your connection and try again.");
+    } finally {
+      // A Turnstile token works once; without a fresh one every retry is rejected.
+      window.turnstile?.reset();
+      setTurnstileToken("");
     }
   }
 

@@ -65,7 +65,8 @@ export const contactFormSchema = z.object({
   consent: z.literal(true, {
     errorMap: () => ({ message: "Please confirm you agree before submitting." }),
   }),
-  website: z.string().max(0, "Submission rejected.").optional().or(z.literal("")),
+  // Honeypot: any value is accepted here; the route silently drops non-empty ones.
+  website: z.string().max(500).optional(),
   turnstileToken: z.string().min(1, "Please complete the verification challenge."),
 });
 

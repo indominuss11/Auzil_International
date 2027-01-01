@@ -7,15 +7,15 @@ import { Container } from "@/components/ui";
 import { ServiceJsonLd, WebPageJsonLd } from "@/components/seo/JsonLd";
 
 const path = "/private-label-manufacturing";
-const title = "Private Label & Contract Manufacturer in Delhi, India";
+const title = "Private Label Manufacturer, Delhi";
 const description =
-  "Private label, white label and contract manufacturing of personal care, hygiene, home care and pet care products from Delhi, with formula selection, fragrance and packaging support.";
+  "Private label, white label and contract manufacturing of personal care, hygiene, home care and pet care products, with formula, fragrance and packaging support.";
 
 export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: path },
-  openGraph: { title, description, url: path },
+  openGraph: { title, description, url: path, images: ["/opengraph-image"] },
 };
 
 export default function PrivateLabelPage() {
