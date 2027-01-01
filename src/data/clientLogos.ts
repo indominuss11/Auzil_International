@@ -69,7 +69,7 @@ export const workedWith = [
  */
 export const inHouseBrands: { name: string; category: string; blurb: string; href?: string; logo: { src: string; width: number; height: number } }[] = [
   { name: "Oh My Dog", category: "Pet care", blurb: "Our in-house pet care brand, for pets of every kind.", logo: { src: "/images/brands/oh-my-dog.png", width: 156, height: 48 } },
-  { name: "Evra Essence", category: "Personal care", blurb: "Our in-house personal care brand.", href: "https://evraessence.com", logo: { src: "/images/brands/evra-essence.png", width: 553, height: 635 } },
+  { name: "Evra Essence", category: "Personal care", blurb: "Our in-house personal care brand.", href: "https://evraessence.com", logo: { src: "/images/brands/evra-essence.png", width: 608, height: 251 } },
   // Category and line kept generic until the business says what GrooMaster sells; add `href` when it has a site.
   { name: "GrooMaster", category: "In-house brand", blurb: "One of our in-house brands.", logo: { src: "/images/brands/groomaster.png", width: 252, height: 80 } },
 ];
