@@ -67,7 +67,7 @@ export const workedWith = [
  * kept to what is known (Auzil's own brand, in personal care or pet care). Replace `blurb` with the
  * brands' own wording, and confirm the category for Evra Essence.
  */
-export const inHouseBrands: { name: string; category: string; blurb: string }[] = [
-  { name: "Oh My Dog", category: "Pet care", blurb: "Our in-house pet care brand, made for dogs." },
-  { name: "Evra Essence", category: "Personal care", blurb: "Our in-house personal care brand." },
+export const inHouseBrands: { name: string; category: string; blurb: string; href?: string }[] = [
+  { name: "Oh My Dog", category: "Pet care", blurb: "Our in-house pet care brand, for pets of every kind." },
+  { name: "Evra Essence", category: "Personal care", blurb: "Our in-house personal care brand.", href: "https://evraessence.com" },
 ];
