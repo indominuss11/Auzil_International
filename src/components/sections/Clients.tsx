@@ -9,7 +9,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { Belt } from "@/components/motion/Belt";
 
 const logo = (b: (typeof inHouseBrands)[number]) => (
-  <Image src={b.logo.src} alt={b.name} width={b.logo.width} height={b.logo.height} className="h-auto max-h-28 w-auto max-w-[200px] object-contain object-left" />
+  <Image src={b.logo.src} alt={b.name} width={b.logo.width} height={b.logo.height} sizes="(min-width: 1024px) 300px, 90vw" className="h-full w-full object-contain object-center" />
 );
 
 export function Clients() {
@@ -45,9 +45,9 @@ export function Clients() {
                         <span className="size-2 rounded-full bg-sage transition-transform duration-300 ease-out motion-safe:group-hover/card:scale-150" aria-hidden="true" />
                         {b.category}
                       </p>
-                      <Heading level={3} className="mt-6 flex h-28 items-center">
+                      <Heading level={3} className="mt-6 h-28">
                         {b.href ? (
-                          <a href={b.href} target="_blank" rel="noopener noreferrer" className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-sage">
+                          <a href={b.href} target="_blank" rel="noopener noreferrer" className="block h-full after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-sage">
                             {logo(b)}
                           </a>
                         ) : (
