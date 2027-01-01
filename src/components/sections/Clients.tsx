@@ -1,10 +1,11 @@
 import { Heading } from "@astryxdesign/core/Heading";
 import { Text } from "@astryxdesign/core/Text";
 import { industries } from "@/data/industries";
-import { clientLogos, workedWith } from "@/data/clientLogos";
+import { clientLogos, inHouseBrands, workedWith } from "@/data/clientLogos";
 import { PlaceholderImage } from "@/components/PlaceholderImage";
 import { Container } from "@/components/ui";
 import { Reveal } from "@/components/motion/Reveal";
+import { Belt } from "@/components/motion/Belt";
 
 export function Clients() {
   // Only logos with confirmed permission are shown. Add real ones in src/data/clientLogos.ts.
@@ -20,14 +21,13 @@ export function Clients() {
             Personal care and pet care manufacturing for brands and companies across industries.
           </Text>
         </Reveal>
-        <ul className="mt-10 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
-          {workedWith.map((b) => (
-            <li key={b} className="border-t border-ink-900/10 py-5 text-xl font-medium tracking-tight text-ink-900 sm:text-2xl">
-              {b}
-            </li>
-          ))}
-        </ul>
-        <Text display="block" color="secondary" className="mb-0 mt-14">Industries we serve</Text>
+      </Container>
+      <div className="my-12 space-y-8">
+        <Belt names={workedWith} label="Brands and companies we have worked with" />
+        {inHouseBrands.length > 0 && <Belt names={inHouseBrands} label="Our in-house brands" reverse />}
+      </div>
+      <Container>
+        <Text display="block" color="secondary" className="mb-0">Industries we serve</Text>
         <ul className="mt-4 flex flex-wrap gap-3">
           {industries.map((i) => (
             <li key={i.slug} className="rounded-full border border-ink-900/15 px-5 py-2.5 text-sm text-ink-900 transition-colors hover:border-sage hover:bg-sage hover:text-white">

@@ -46,9 +46,14 @@ const config: Config = {
           "0%": { transform: "translateX(0)" },
           "100%": { transform: "translateX(-50%)" },
         },
+        "logo-scroll-reverse": {
+          "0%": { transform: "translateX(-50%)" },
+          "100%": { transform: "translateX(0)" },
+        },
       },
       animation: {
         "logo-scroll": "logo-scroll 40s linear infinite",
+        "logo-scroll-reverse": "logo-scroll-reverse 48s linear infinite",
       },
     },
   },

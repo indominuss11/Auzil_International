@@ -12,7 +12,7 @@ export function Products() {
         <Reveal>
           <Heading level={2} type="display-3">What we make</Heading>
         </Reveal>
-        <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_288px] lg:gap-14">
+        <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] lg:gap-12">
         <div>
         <ul className="divide-y divide-ink-900/10 border-y border-ink-900/10">
           {productCategories.map((c, i) => (
@@ -39,7 +39,7 @@ export function Products() {
             src="/hairline/range.html?embed=1&theme=light"
             title="Line drawing of a pump bottle, jar, tube and pet-care bottle. Hover one to lift it."
             loading="lazy"
-            className="aspect-[5/4] w-full max-w-xs border-0 lg:max-w-none"
+            className="aspect-[5/4] w-full max-w-md border-0 lg:max-w-none"
           />
         </aside>
         </div>

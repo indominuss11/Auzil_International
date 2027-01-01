@@ -61,3 +61,6 @@ export const workedWith = [
   "Ralson Remedies Pvt Ltd",
   "Eveon Touch",
 ];
+
+/** Auzil's own brands. Add names here and a second belt appears on the page. Left empty until supplied. */
+export const inHouseBrands: string[] = [];
