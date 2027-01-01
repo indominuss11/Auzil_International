@@ -1,15 +1,11 @@
 /**
- * Products: one small still life per product category, drawn with the same kernel as Range.
- * The home page's "What we make" list posts {scene: slug} when a row is hovered; the scene
- * rebuilds and its pieces settle onto the plinth in turn, the lead piece in the bright edge.
- * ?scene=slug opens a scene directly.
+ * Products: one drawn product per category, with its inner lines (label, cap ridges, seams, stitching).
+ * The home page's "What we make" list posts {scene: slug} when a row is hovered; the drawing cross-fades to it.
+ * ?scene=slug opens a scene directly. Nothing here moves on its own.
  */
-const {
-  Cam, clamp, facing, fit, hull, open, poly, proj, ringAt, rings, prism, run, rrect, solid, put,
-  flatDot, place, tdone, tset, tval, tween, disposer, mk, register, seg,
-} = HL;
+const { Cam, clamp, facing, fit, hull, open, poly, proj, ringAt, rings, prism, run, rrect, solid, put, disposer, mk, seg } = HL;
 
-const PH = 6, RISE = 16, STAGGER = 90;
+const PH = 5;
 
 /** A rounded solid centred on (cx, cy), half sizes hx × hy, from z0 to z1. */
 function body(P, f, cx, cy, hx, hy, r, b, z0, z1) {
@@ -18,7 +14,7 @@ function body(P, f, cx, cy, hx, hy, r, b, z0, z1) {
 }
 const cyl = (P, f, cx, cy, r, b, z0, z1) => body(P, f, cx, cy, r, r, r, b, z0, z1);
 
-/** A solid whose top differs from its foot (a shoulder, a flask, a tube): the hull of two rings and one crease. */
+/** A solid whose top differs from its foot (a shoulder): the hull of two rings and one crease. */
 function taper(P, f, cx, cy, ft, tp, r, b, z0, z1) {
   const foot = rrect(cx - ft[0], cy - ft[1], cx + ft[0], cy + ft[1], r, 6);
   const rt = Math.min(r, tp[1]);
@@ -38,185 +34,204 @@ function band(P, f, cx, cy, R, Ri, z0, z1) {
   ];
 }
 
-/** A flat strap along a centre line of [x, y] points, half width w, from z0 to z1. */
-function strap(P, pts, w, z0, z1) {
-  const edge = (z) => {
-    const L = [], R = [];
-    pts.forEach(([x, y], i) => {
-      const a = pts[Math.max(i - 1, 0)], b = pts[Math.min(i + 1, pts.length - 1)];
-      const d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / d, ny = (b[0] - a[0]) / d;
-      L.push(P(x + nx * w, y + ny * w, z));
-      R.push(P(x - nx * w, y - ny * w, z));
-    });
-    return L.concat(R.reverse());
-  };
-  return [
-    { sil: poly(edge(z0)), crease: "" },
-    { sil: poly(edge(z1)), crease: open(pts.map(([x, y]) => P(x, y, z1))) },
-  ];
+/** ---- inner lines: open paths with no fill, drawn over the solids ---- */
+const line = (d, cls = "nf lo") => ({ sil: d, crease: "", cls });
+
+/** A point on a vertical face: axis "x" is the plane x = k (running along y), "y" the plane y = k (running along x). */
+const on = (P, axis, k) => (a, z) => (axis === "x" ? P(k, a, z) : P(a, k, z));
+
+/** A label panel on a face, with text rows [z, from, to] (from and to as fractions of the half width). */
+function label(P, axis, k, c, hw, z0, z1, rows) {
+  const Q = on(P, axis, k);
+  const box = poly([Q(c - hw, z0), Q(c + hw, z0), Q(c + hw, z1), Q(c - hw, z1)]);
+  const text = rows.map(([z, a0, a1]) => seg(Q(c + a0 * hw, z), Q(c + a1 * hw, z))).join("");
+  return [{ sil: box, crease: "", cls: "nf" }, ...(text ? [line(text)] : [])];
 }
 
-/** ---- pieces: each is (P, f, z, x, y) => parts, bottom to top; z is how far it still has to settle ---- */
-const pump = (P, f, z, x, y) => [
-  body(P, f, x, y, 11, 8, 5, 1.4, PH + z, 34 + z), body(P, f, x, y, 4, 3.5, 2, 0.8, 34 + z, 40 + z),
-  body(P, f, x, y, 1.6, 1.6, 0.8, 0.5, 40 + z, 47 + z), body(P, f, x - 3, y, 8, 2.6, 1.3, 0.6, 47 + z, 51 + z),
-];
-const jar = (P, f, z, x, y) => [
-  body(P, f, x, y, 15, 12, 7, 1.6, PH + z, 20 + z), body(P, f, x, y, 16.5, 13.5, 8, 1.4, 30 + z, 37 + z),
-  { sil: seg(P(x - 15, y, 21 + z), P(x - 15, y, 29 + z)) + seg(P(x + 15, y, 21 + z), P(x + 15, y, 29 + z)), crease: "", cls: "nf dash" },
-];
-const soap = (P, f, z, x, y) => [
-  body(P, f, x, y, 15, 9, 4, 1.4, PH + z, 15 + z), body(P, f, x + 1, y - 1, 13, 7.5, 3.5, 1.2, 15 + z, 23 + z),
-];
-const jug = (P, f, z, x, y) => [
-  body(P, f, x, y, 16, 11, 5, 1.4, PH + z, 38 + z), taper(P, f, x, y, [16, 11], [7, 6], 5, 1, 38 + z, 46 + z),
-  cyl(P, f, x, y, 5.2, 1, 46 + z, 53 + z), body(P, f, x + 19.5, y, 2.4, 7, 1, 0.5, 20 + z, 42 + z),
-];
-const spray = (P, f, z, x, y) => [
-  body(P, f, x, y, 9, 7, 3.5, 1.2, PH + z, 30 + z), taper(P, f, x, y, [9, 7], [4, 3.5], 3, 1, 30 + z, 37 + z),
-  body(P, f, x - 1, y, 5, 3, 1.4, 0.6, 37 + z, 46 + z), body(P, f, x - 8, y, 6, 1.8, 0.9, 0.4, 42 + z, 46 + z),
-];
-const minipump = (P, f, z, x, y) => [
-  body(P, f, x, y, 7, 5.5, 2.5, 1, PH + z, 26 + z), body(P, f, x, y, 2.2, 2.2, 1, 0.5, 26 + z, 31 + z),
-  body(P, f, x - 2, y, 5, 1.8, 0.9, 0.4, 31 + z, 34 + z),
-];
-const shampoo = (P, f, z, x, y) => [
-  body(P, f, x, y, 12, 9, 5, 1.4, PH + z, 30 + z), taper(P, f, x, y, [12, 9], [6, 5], 4, 1, 30 + z, 37 + z),
-  body(P, f, x, y, 6.5, 5.5, 3, 1, 37 + z, 45 + z),
-];
-const bowl = (P, f, z, x, y) => [cyl(P, f, x, y, 14, 2.6, PH + z, 15 + z), cyl(P, f, x, y, 16, 1.4, 15 + z, 17.5 + z)];
-const collar = (P, f, z, x, y) => [
-  ...band(P, f, x, y, 19, 14, PH + z, PH + 6 + z), body(P, f, x + 19, y, 3.8, 6, 1.2, 0.6, PH + z, PH + 9 + z),
-];
-const tag = (P, f, z, x, y) => [cyl(P, f, x, y, 5, 0.9, PH + z, PH + 3 + z)];
-const leash = (P, f, z, x, y) => {
-  const pts = Array.from({ length: 14 }, (_, i) => {
-    const t = i / 13;
-    return [x - 42 * t, y + 22 * t + 6 * Math.sin(t * Math.PI * 2)];
+/** A small disc on a face (a logo, a paw pad). */
+function disc(P, axis, k, c, z, r) {
+  const Q = on(P, axis, k);
+  const pts = Array.from({ length: 16 }, (_, i) => {
+    const a = (i / 16) * Math.PI * 2;
+    return Q(c + r * Math.cos(a), z + r * Math.sin(a));
   });
-  return [...strap(P, pts, 2.4, PH + z, PH + 1.6 + z), ...band(P, f, x + 8, y - 2, 9, 5.5, PH + z, PH + 3 + z)];
+  return { sil: poly(pts), crease: "", cls: "nf" };
+}
+
+/** A line round the front of a body at height z (a seam, a base bevel). */
+const wrap = (P, f, cx, cy, hx, hy, r, z) =>
+  line(open(ringAt(P, run(rrect(cx - hx, cy - hy, cx + hx, cy + hy, r, 12), f), z)));
+
+/** Short vertical ridges round the front of a round cap. */
+function ridges(P, f, cx, cy, R, z0, z1, step = 3) {
+  const front = run(rrect(cx - R, cy - R, cx + R, cy + R, R, 24), f);
+  return line(front.filter((_, i) => i % step === 0).map((q) => seg(P(q.u, q.v, z0), P(q.u, q.v, z1))).join(""));
+}
+
+/** An arc of a circle at height z, from angle a0 to a1 in degrees (the front of a round body is about -45..135). */
+function arc(P, cx, cy, R, a0, a1, z, cls = "nf lo") {
+  const pts = Array.from({ length: 20 }, (_, i) => {
+    const a = ((a0 + ((a1 - a0) * i) / 19) * Math.PI) / 180;
+    return P(cx + R * Math.cos(a), cy + R * Math.sin(a), z);
+  });
+  return line(open(pts), cls);
+}
+
+/** ---- products: each is (P, f) => parts, bottom to top; the first part is drawn in the bright edge ---- */
+const pump = (P, f) => {
+  const z = PH;
+  return [
+    body(P, f, 0, 0, 13, 9, 6, 1.4, z, z + 40),
+    wrap(P, f, 0, 0, 13, 9, 6, z + 5),
+    ...label(P, "y", 9, 0, 7, z + 10, z + 33, [[z + 21, -0.7, 0.7], [z + 17, -0.7, 0.3], [z + 13, -0.7, 0.5]]),
+    disc(P, "y", 9, 0, z + 27.5, 2.6),
+    taper(P, f, 0, 0, [13, 9], [5.5, 5.5], 6, 1, z + 40, z + 49),
+    cyl(P, f, 0, 0, 6, 1, z + 49, z + 53),
+    cyl(P, f, 0, 0, 6.8, 1, z + 53, z + 56),
+    ridges(P, f, 0, 0, 6.8, z + 53, z + 56, 2),
+    cyl(P, f, 0, 0, 1.8, 0.6, z + 56, z + 64),
+    body(P, f, -3, 0, 8, 3, 1.4, 0.6, z + 64, z + 69),
+    body(P, f, -12.5, 0, 2, 2, 0.8, 0.4, z + 64, z + 67),
+  ];
 };
-const clip = (P, f, z, x, y) => [body(P, f, x, y, 4.5, 3, 1.2, 0.6, PH + z, PH + 5 + z)];
-const flask = (P, f, z, x, y) => [
-  taper(P, f, x, y, [14, 14], [4.6, 4.6], 14, 1, PH + z, 38 + z), cyl(P, f, x, y, 4.6, 0.8, 38 + z, 48 + z),
-  cyl(P, f, x, y, 5.8, 0.8, 48 + z, 51 + z),
-];
-const beaker = (P, f, z, x, y) => [
-  cyl(P, f, x, y, 11, 1.3, PH + z, 34 + z),
-  { sil: open(ringAt(P, run(rrect(x - 9.7, y - 9.7, x + 9.7, y + 9.7, 9.7, 24), f), 20 + z)), crease: "", cls: "nf lo" },
-];
-const rack = (P, f, z, x, y) => [
-  body(P, f, x, y, 20, 6, 2, 1, PH + z, PH + 4 + z),
-  cyl(P, f, x - 12, y, 3.2, 0.7, PH + 4 + z, 42 + z), cyl(P, f, x, y, 3.2, 0.7, PH + 4 + z, 35 + z),
-  cyl(P, f, x + 12, y, 3.2, 0.7, PH + 4 + z, 46 + z),
-];
-const ghost = (make) => (...a) => make(...a).map((p) => ({ ...p, cls: "nf dash" }));
+
+const jug = (P, f) => {
+  const z = PH;
+  return [
+    body(P, f, 0, 0, 16, 11, 5, 1.4, z, z + 38),
+    wrap(P, f, 0, 0, 16, 11, 5, z + 5),
+    wrap(P, f, 0, 0, 16, 11, 5, z + 34),
+    ...label(P, "y", 11, 0, 10, z + 9, z + 30, [[z + 16, -0.75, 0.75], [z + 12.5, -0.75, 0.4]]),
+    disc(P, "y", 11, 0, z + 24, 3),
+    body(P, f, 19.5, 0, 3.2, 7, 1.2, 0.6, z + 20, z + 44),
+    ...label(P, "x", 22.7, 0, 3, z + 26, z + 38, []),
+    taper(P, f, 0, 0, [16, 11], [7, 6], 5, 1, z + 38, z + 46),
+    cyl(P, f, 0, 0, 5.2, 1, z + 46, z + 50),
+    cyl(P, f, 0, 0, 6.2, 1, z + 50, z + 58),
+    ridges(P, f, 0, 0, 6.2, z + 50, z + 58, 3),
+  ];
+};
+
+const shampoo = (P, f) => {
+  const z = PH;
+  const paw = [[-5, 5.2], [-1.8, 7.6], [1.8, 7.6], [5, 5.2]].map(([dx, dz]) => disc(P, "y", 9, dx, z + 17 + dz, 1.6));
+  return [
+    body(P, f, 0, 0, 12, 9, 5, 1.4, z, z + 32),
+    wrap(P, f, 0, 0, 12, 9, 5, z + 4.5),
+    ...label(P, "y", 9, 0, 7.5, z + 8, z + 29.5, [[z + 11, -0.6, 0.6]]),
+    disc(P, "y", 9, 0, z + 17, 3.2),
+    ...paw,
+    taper(P, f, 0, 0, [12, 9], [7, 6], 4, 1, z + 32, z + 40),
+    body(P, f, 0, 0, 8.5, 6.5, 3.2, 1, z + 40, z + 52),
+    wrap(P, f, 0, 0, 8.5, 6.5, 3.2, z + 45),
+    body(P, f, 0, 7.4, 3.5, 1.2, 0.7, 0.4, z + 44, z + 49),
+    arc(P, 0, 0, 1.6, 0, 360, z + 52, "nf"),
+  ];
+};
+
+const collar = (P, f) => {
+  const z = PH, R = 26, Ri = 20.5, H = 6, mid = (R + Ri) / 2;
+  const at = (r) => rrect(-r, -r, r, r, r, 40);
+  const holes = [25, 40, 55, 70].map((a) => {
+    const cx = mid * Math.cos((a * Math.PI) / 180), cy = mid * Math.sin((a * Math.PI) / 180);
+    return { sil: poly(ringAt(P, rrect(cx - 1, cy - 1, cx + 1, cy + 1, 1, 6), z + H)), crease: "", cls: "nf" };
+  });
+  return [
+    ...band(P, f, 0, 0, R, Ri, z, z + H),
+    line(poly(ringAt(P, at(Ri + 1.3), z + H)), "nf dash"),
+    line(poly(ringAt(P, at(R - 1.3), z + H)), "nf dash"),
+    ...holes,
+    body(P, f, mid, 0, 5.5, 5, 1.2, 1.3, z + H, z + H + 2.4),
+    line(seg(P(mid - 3.6, 0, z + H + 2.4), P(mid + 3.6, 0, z + H + 2.4)), "nf"),
+    ...band(P, f, 0, mid, 4.6, 2.6, z + H, z + H + 2.4),
+  ];
+};
+
+const bottle = (P, f) => {
+  const z = PH, R = 11;
+  const tick = (zz) => line(seg(P(R + 5, 0, zz), P(R + 9, 0, zz)));
+  const edge = (a) => {
+    const t = (a * Math.PI) / 180;
+    return seg(P(R * Math.cos(t), R * Math.sin(t), z + 9), P(R * Math.cos(t), R * Math.sin(t), z + 33));
+  };
+  return [
+    cyl(P, f, 0, 0, R, 1.4, z, z + 40),
+    arc(P, 0, 0, R, -40, 130, z + 9, "nf dash"),
+    arc(P, 0, 0, R, -40, 130, z + 33, "nf dash"),
+    line(edge(-40) + edge(130), "nf dash"),
+    arc(P, 0, 0, R, 10, 110, z + 25),
+    arc(P, 0, 0, R, 20, 100, z + 21),
+    arc(P, 0, 0, R, 30, 80, z + 17),
+    taper(P, f, 0, 0, [R, R], [5, 5], R, 1, z + 40, z + 49),
+    cyl(P, f, 0, 0, 5, 0.9, z + 49, z + 53),
+    cyl(P, f, 0, 0, 6, 0.9, z + 53, z + 62),
+    ridges(P, f, 0, 0, 6, z + 53, z + 62, 3),
+    line(seg(P(R + 7, 0, z), P(R + 7, 0, z + 62)), "nf dash"),
+    tick(z),
+    tick(z + 62),
+  ];
+};
 
 const SCENES = {
-  "personal-care": {
-    plinth: [-12, -17, 128, 17], top: 51,
-    items: [{ at: [6, -2], make: pump, lead: true }, { at: [52, 2], make: jar }, { at: [102, 0], make: soap }],
-  },
-  "hygiene-home-care": {
-    plinth: [-12, -16, 124, 16], top: 53,
-    items: [{ at: [10, -2], make: jug, lead: true }, { at: [58, 0], make: spray }, { at: [98, 4], make: minipump }],
-  },
-  "pet-care": {
-    plinth: [-10, -22, 112, 24], top: 45,
-    items: [
-      { at: [12, -10], make: shampoo, lead: true }, { at: [44, -10], make: spray }, { at: [84, -6], make: bowl },
-      { at: [50, 12], dots: [[0, 3, 5.4, ""], [-7, -4.5, 2.4, ""], [-2.6, -8.6, 2.4, ""], [3, -8.6, 2.4, ""], [7.6, -4.5, 2.4, ""]] },
-    ],
-  },
-  "pet-accessories": {
-    plinth: [-12, -22, 116, 22], top: 12,
-    items: [
-      { at: [26, -4], make: collar, lead: true }, { at: [30, 17], make: tag },
-      { at: [96, -10], make: leash }, { at: [54, 12], make: clip },
-    ],
-  },
-  "custom-manufacturing": {
-    plinth: [-10, -16, 136, 16], top: 51,
-    items: [
-      { at: [10, 0], make: flask, lead: true }, { at: [46, 2], make: beaker }, { at: [84, -2], make: rack },
-      { at: [116, 0], make: ghost(pump) },
-    ],
-  },
+  "personal-care": { plinth: [-22, -18, 22, 18], top: PH + 69, make: pump },
+  "hygiene-home-care": { plinth: [-22, -16, 28, 16], top: PH + 58, make: jug },
+  "pet-care": { plinth: [-19, -16, 19, 16], top: PH + 52, make: shampoo },
+  "pet-accessories": { plinth: [-29, -29, 29, 29], top: PH + 9, make: collar },
+  "custom-manufacturing": { plinth: [-18, -16, 26, 16], top: PH + 62, make: bottle },
 };
 
 function mount({ stage, svg, read }, value) {
   const bag = disposer();
-  let items = [], current = "";
+  const fade = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 200;
+  let current = "", timer = 0;
+  svg.style.transition = `opacity ${fade}ms`;
 
-  const B = register(stage, (_dt, now) => {
-    let moving = false;
-    items.forEach((k) => { k.draw(now); if (!tdone(k.z, now)) moving = true; });
-    return moving;
-  });
-  bag.add(B.unregister);
-
-  function show(slug) {
+  function build(slug) {
     const sc = SCENES[slug];
-    if (!sc || slug === current) return;
-    current = slug;
     svg.replaceChildren();
-    items = [];
     const [x0, y0, x1, y1] = sc.plinth;
-    // one scale per scene, so a small scene is drawn larger and every scene fills about the same width
-    const C = Cam(45, 0.5, clamp(280 / (0.7071 * (x1 - x0 + y1 - y0)), 1.9, 2.9));
-    fit(C, [[x0, y0, 0], [x1, y0, 0], [x1, y1, 0], [x0, y1, 0], [x0, y0, sc.top], [x1, y1, sc.top]], 200, 172);
+    const span = x1 - x0 + (y1 - y0);
+    const S = clamp(Math.min(300 / (0.7071 * span), 250 / (0.35355 * span + 0.866 * sc.top)), 1.6, 4);
+    const C = Cam(45, 0.5, S);
+    fit(C, [[x0, y0, 0], [x1, y0, 0], [x1, y1, 0], [x0, y1, 0], [x0, y0, sc.top], [x1, y1, sc.top]], 200, 165);
     const P = proj(C), f = facing(C);
 
     const g = mk("g", {}, svg);
-    const [bo, bi] = rings(x0, y0, x1, y1, 8, 1.6);
+    const [bo, bi] = rings(x0, y0, x1, y1, 7, 1.4);
     put(solid(g), prism(P, f, bo, bi, 0, PH));
-
-    // far to near, so a nearer piece covers a farther one
-    const order = sc.items.slice().sort((a, b) => a.at[0] + a.at[1] - b.at[0] - b.at[1]);
-    order.forEach((it, n) => {
-      const [x, y] = it.at, ig = mk("g", {}, g), z = tween(RISE), k = { z, draw() {} };
-      ig.style.opacity = "0";
-      if (it.dots) {
-        it.dots.forEach(([dx, dy, r, cls]) => place(flatDot(ig, C, r, cls), P(x + dx, y + dy, PH)));
-        k.draw = (now) => { ig.style.opacity = String(clamp(1 - tval(z, now) / RISE, 0, 1)); };
-      } else {
-        const solids = it.make(P, f, 0, x, y).map((p) => {
-          const s = solid(ig);
-          if (p.cls) { s.sil.setAttribute("class", p.cls); s.cr.setAttribute("class", p.cls); }
-          else if (it.lead) s.sil.classList.add("hi");
-          return s;
-        });
-        let key = "";
-        k.draw = (now) => {
-          const zv = tval(z, now), kk = zv.toFixed(2);
-          if (kk === key) return;
-          key = kk;
-          ig.style.opacity = String(clamp(1 - zv / RISE, 0, 1));
-          it.make(P, f, zv, x, y).forEach((p, j) => put(solids[j], p));
-        };
-      }
-      items.push(k);
-      tset(z, 0, performance.now(), n * STAGGER);
-      k.draw(performance.now());
+    sc.make(P, f).forEach((p, j) => {
+      const s = solid(g);
+      if (p.cls) { s.sil.setAttribute("class", p.cls); s.cr.setAttribute("class", p.cls); }
+      else if (j === 0) s.sil.classList.add("hi");
+      put(s, p);
     });
     read.textContent = slug;
-    B.wake();
   }
 
-  addEventListener("message", (e) => {
+  function show(slug) {
+    if (!SCENES[slug] || slug === current) return;
+    const first = !current;
+    current = slug;
+    clearTimeout(timer);
+    if (first) return build(slug);
+    svg.style.opacity = "0";
+    timer = setTimeout(() => { build(slug); svg.style.opacity = "1"; }, fade);
+  }
+
+  bag.on(window, "message", (e) => {
     if (e.origin === location.origin && e.data && typeof e.data.scene === "string") show(e.data.scene);
   });
   const first = new URLSearchParams(location.search).get("scene");
   if (first) show(first);
 
-  bag.add(() => svg.replaceChildren());
+  bag.add(() => { clearTimeout(timer); svg.replaceChildren(); });
   return { set: () => {}, destroy: bag.dispose };
 }
 
 hairline({
   name: "products",
-  means: "A still life for each product category: its pieces settle onto a plinth in turn.",
-  rules: [1, 8, 9],
+  means: "One drawn product for each category: pump bottle, detergent jug, pet shampoo, collar, and a blank bottle to your brief.",
+  rules: [1, 9, 10],
   range: [0, 40, 90],
   tour: [[200, 160], null],
   mount,
