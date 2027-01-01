@@ -68,26 +68,3 @@ export const company = {
   siteUrl:
     process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.auzilinternational.example",
 } as const;
-
-export const businessValues = [
-  {
-    title: "Consistent quality",
-    description:
-      "Formulations and production processes are checked at every stage, from raw material selection through to final dispatch.",
-  },
-  {
-    title: "Honest communication",
-    description:
-      "We give buyers realistic timelines and clear answers, including when something is not yet possible within their brief.",
-  },
-  {
-    title: "Understanding your brand",
-    description:
-      "New brand founders and established companies alike are guided through formulation, packaging and production decisions that suit their positioning.",
-  },
-  {
-    title: "Long-term partnership",
-    description:
-      "Manufacturing relationships are built to continue across repeat runs, new product lines and evolving requirements.",
-  },
-] as const;

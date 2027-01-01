@@ -1,6 +1,6 @@
 import { Heading } from "@astryxdesign/core/Heading";
 import { Text } from "@astryxdesign/core/Text";
-import { company, businessValues } from "@/data/company";
+import { company } from "@/data/company";
 import { PlaceholderImage } from "@/components/PlaceholderImage";
 import { Container } from "@/components/ui";
 import { Reveal } from "@/components/motion/Reveal";
@@ -36,14 +36,6 @@ export function Experience() {
               </figcaption>
             </figure>
           </Reveal>
-          <dl className="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2">
-            {businessValues.map((v, i) => (
-              <Reveal key={v.title} delay={i * 0.06}>
-                <dt className="font-medium text-ink-900">{v.title}</dt>
-                <dd className="mt-1 text-sm leading-relaxed text-ink-400">{v.description}</dd>
-              </Reveal>
-            ))}
-          </dl>
         </div>
       </Container>
     </section>
