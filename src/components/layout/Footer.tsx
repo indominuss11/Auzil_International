@@ -14,7 +14,10 @@ export function Footer() {
           <div>
             <p className="text-lg font-medium text-ink-900">{company.legalName}</p>
             <p className={`${col} mt-3 max-w-[36ch]`}>FMCG manufacturing plants, in-house brands and supply. {company.city}, {company.country}.</p>
-            <ul className={`${col} mt-5 space-y-1`}>
+            <address className={`${col} mt-5 not-italic`}>
+              {company.contact.address.line1}, {company.contact.address.city} {company.contact.address.postalCode}
+            </address>
+            <ul className={`${col} mt-3 space-y-1`}>
               <li><a className={link} href={`mailto:${company.contact.email}`}>{company.contact.email}</a></li>
               <li><a className={link} href={`tel:${company.contact.phone.replace(/\s/g, "")}`}>{company.contact.phone}</a></li>
             </ul>

@@ -33,14 +33,14 @@ export const company = {
     },
   },
 
-  // Contact details, PLACEHOLDERS. Replace before launch.
+  // Contact details. Address, phone and email confirmed by the business; WhatsApp and GSTIN still placeholders.
   contact: {
     address: {
-      line1: "[ADDRESS LINE 1 - CONFIRM]",
-      line2: "[ADDRESS LINE 2 - CONFIRM]",
+      line1: "C-87, DSIIDC Industrial Area, Sector 5, Bawana",
+      line2: "",
       city: "Delhi",
       state: "Delhi",
-      postalCode: "[POSTAL CODE - CONFIRM]",
+      postalCode: "110039",
       country: "India",
     },
     phone: "+91 9868177219",
