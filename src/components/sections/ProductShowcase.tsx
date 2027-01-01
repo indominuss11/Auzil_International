@@ -61,7 +61,7 @@ export function ProductShowcase({ rows, children }: { rows: Row[]; children?: Re
           <iframe
             ref={art}
             src="/hairline/products.html?embed=1&theme=light"
-            title="Line drawing of the products in the category you are pointing at"
+            title="Line drawing of the production line for the category you are pointing at"
             aria-hidden="true"
             tabIndex={-1}
             loading="lazy"
