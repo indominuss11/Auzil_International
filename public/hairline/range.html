@@ -48,6 +48,15 @@
   #rules { margin: 6px 0 0; line-height: 1.6; }
   #error { margin: 12px 0 0; padding-left: 10px; border-left: 1px solid var(--ink); }
 </style>
+<script>if(location.search.indexOf("embed")>-1)document.documentElement.classList.add("embed")</script>
+<style>
+  /* Embedded as a side element on the Auzil site: WhatsApp greens, no controls, no frame. */
+  .embed{--ground:#eef0eb;--hairline-plate:#eef0eb;--hairline-hi:#25d366;--hairline-edge:#128c7e;--hairline-mid:#86c5b9;--hairline-lo:#cfe7e0}
+  .embed body{display:block;min-height:0;padding:0;background:var(--ground)}
+  .embed main{max-width:none}
+  .embed .plate{border:0;border-radius:0}
+  .embed .controls,.embed #means,.embed #rules,.embed .tag{display:none}
+</style>
 </head>
 <body>
 <main>
