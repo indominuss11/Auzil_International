@@ -68,8 +68,8 @@ export const workedWith = [
  * brands' own wording, and confirm the category for Evra Essence.
  */
 export const inHouseBrands: { name: string; category: string; blurb: string; href?: string; logo: { src: string; width: number; height: number } }[] = [
-  { name: "Oh My Dog", category: "Pet care", blurb: "Our in-house pet care brand, for pets of every kind.", logo: { src: "/images/brands/oh-my-dog.png", width: 468, height: 144 } },
+  { name: "Oh My Dog", category: "Pet care", blurb: "Our in-house pet care brand, for pets of every kind.", logo: { src: "/images/brands/oh-my-dog.svg", width: 1206, height: 356 } },
   { name: "Evra Essence", category: "Personal care", blurb: "Our in-house personal care brand.", href: "https://evraessence.com", logo: { src: "/images/brands/evra-essence.png", width: 608, height: 251 } },
   // Add `href` for GrooMaster when it has a website.
-  { name: "GrooMaster", category: "Professional pet grooming", blurb: "Our in-house professional pet grooming brand.", logo: { src: "/images/brands/groomaster.png", width: 756, height: 240 } },
+  { name: "GrooMaster", category: "Professional pet grooming", blurb: "Our in-house professional pet grooming brand.", logo: { src: "/images/brands/groomaster.svg", width: 248, height: 76 } },
 ];
