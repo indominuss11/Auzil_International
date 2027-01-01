@@ -31,7 +31,7 @@ export function Clients() {
             <Reveal>
               <Heading level={2} type="display-3">Our in-house brands</Heading>
             </Reveal>
-            <ul className="mt-10 grid gap-5 sm:grid-cols-2">
+            <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {inHouseBrands.map((b, i) => (
                 <li key={b.name}>
                   <Reveal delay={i * 0.1} className="h-full">
